@@ -1,14 +1,16 @@
 #!/bin/zsh
-# Builds MacAesthetic and installs it to ~/Applications/MacAesthetic.app.
+# Builds Mac Aesthetic and installs it to ~/Applications/Mac Aesthetic.app.
 # Build products live in ~/Library/Developer/MacAesthetic, outside the repo
 # (and outside Dropbox or iCloud, which would try to sync them).
 #
 # Usage: ./build.sh            release build, install
 #        ./build.sh --debug    debug build, install
 #        ./build.sh --open     install, then quit the running copy and open the new one
+#        ./build.sh --share    install, then zip it with a read-me into dist/ to send to someone
 set -euo pipefail
 here=${0:A:h}
-name="MacAesthetic"
+name="MacAesthetic"            # the executable and build folder
+display="Mac Aesthetic"         # the app people see
 scratch="$HOME/Library/Developer/$name/build"
 config=release
 [[ " $* " == *" --debug "* ]] && config=debug
@@ -21,7 +23,8 @@ if [[ -z "$identity" ]]; then
 fi
 [[ -n "$identity" ]] || identity=-
 
-swift build -c $config --package-path "$here" --scratch-path "$scratch" 2>&1 | grep -E "error|warning|Build complete" | grep -v "^\[" || true
+# Universal (Apple silicon and Intel), so a shared copy runs on any Mac with macOS 26.
+swift build -c $config --arch arm64 --arch x86_64 --package-path "$here" --scratch-path "$scratch" 2>&1 | grep -E "error|warning|Build complete" | grep -v "^\[" || true
 bin="$scratch/$config/$name"
 [[ -x "$bin" ]] || { echo "build failed"; exit 1; }
 # swift build can report success while an edited file failed to compile. Catch that.
@@ -32,7 +35,7 @@ if [[ -n "$stale" ]]; then
   exit 1
 fi
 
-app="$HOME/Applications/$name.app"
+app="$HOME/Applications/$display.app"
 mkdir -p "$HOME/Applications"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
@@ -46,12 +49,26 @@ if [[ -d "$here/Icon/AppIcon.icon" ]]; then
   fi
   cp -X "$car" "$here/Resources/AppIcon.icns" "$app/Contents/Resources/"
 fi
+# Device sizes for the Devices page on Macs without Xcode (tools/make_devices.py refreshes it).
+cp "$here/Data/devices.json" "$app/Contents/Resources/"
 xattr -cr "$app"
 codesign --force --sign "$identity" "$app" 2>&1 | grep -v "replacing existing signature" || true
 echo "installed $app (signed: ${identity})"
 
 if [[ " $* " == *" --open "* ]]; then
-  osascript -e "quit app \"$name\"" 2>/dev/null || true
+  osascript -e "quit app \"$display\"" 2>/dev/null || true
   sleep 0.5
   open "$app"
+fi
+
+if [[ " $* " == *" --share "* ]]; then
+  # A zip made with ditto keeps the signature intact. Without a Developer ID and notarization,
+  # the person opening it confirms it once in System Settings; the read-me explains how.
+  dist="$here/dist"
+  rm -rf "$dist" && mkdir -p "$dist/$display"
+  ditto "$app" "$dist/$display/$display.app"
+  cp "$here/docs/Read Me.txt" "$dist/$display/"
+  (cd "$dist" && ditto -c -k --sequesterRsrc --keepParent "$display" "$display.zip")
+  rm -rf "$dist/$display"
+  echo "shareable: $dist/$display.zip"
 fi

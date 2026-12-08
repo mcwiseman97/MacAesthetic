@@ -1,0 +1,1832 @@
+[
+ {
+  "id": "Apple TV 4K (2nd generation) (at 1080p).simdevicetype",
+  "name": "Apple TV 4K (2nd generation) (at 1080p)",
+  "family": "Apple TV",
+  "pixelWidth": 1920,
+  "pixelHeight": 1080,
+  "scale": 1,
+  "cornerRadius": 0.0,
+  "ppi": 0,
+  "model": [
+   11,
+   1
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple TV 4K (2nd generation).simdevicetype",
+  "name": "Apple TV 4K (2nd generation)",
+  "family": "Apple TV",
+  "pixelWidth": 3840,
+  "pixelHeight": 2160,
+  "scale": 1,
+  "cornerRadius": 0.0,
+  "ppi": 0,
+  "model": [
+   11,
+   1
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple TV 4K (4th generation).simdevicetype",
+  "name": "Apple TV 4K (4th generation)",
+  "family": "Apple TV",
+  "pixelWidth": 3840,
+  "pixelHeight": 2160,
+  "scale": 1,
+  "cornerRadius": 0.0,
+  "ppi": 0,
+  "model": [
+   18,
+   1
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Vision Pro (at 2732x2048).simdevicetype",
+  "name": "Apple Vision Pro (at 2732x2048)",
+  "family": "Vision",
+  "pixelWidth": 2732,
+  "pixelHeight": 2048,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 264,
+  "model": [
+   14,
+   1
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Vision Pro.simdevicetype",
+  "name": "Apple Vision Pro",
+  "family": "Vision",
+  "pixelWidth": 3840,
+  "pixelHeight": 2160,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 264,
+  "model": [
+   14,
+   1
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Watch SE (40mm) (2nd generation).simdevicetype",
+  "name": "Apple Watch SE (40mm) (2nd generation)",
+  "family": "Apple Watch",
+  "pixelWidth": 324,
+  "pixelHeight": 394,
+  "scale": 2,
+  "cornerRadius": 28.0,
+  "ppi": 326,
+  "model": [
+   6,
+   12
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch SE (40mm).simdevicetype",
+  "name": "Apple Watch SE (40mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 324,
+  "pixelHeight": 394,
+  "scale": 2,
+  "cornerRadius": 28.0,
+  "ppi": 326,
+  "model": [
+   5,
+   9
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch SE (44mm) (2nd generation).simdevicetype",
+  "name": "Apple Watch SE (44mm) (2nd generation)",
+  "family": "Apple Watch",
+  "pixelWidth": 368,
+  "pixelHeight": 448,
+  "scale": 2,
+  "cornerRadius": 34.0,
+  "ppi": 326,
+  "model": [
+   6,
+   13
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch SE (44mm).simdevicetype",
+  "name": "Apple Watch SE (44mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 368,
+  "pixelHeight": 448,
+  "scale": 2,
+  "cornerRadius": 34.0,
+  "ppi": 326,
+  "model": [
+   5,
+   12
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch SE 3 (40mm).simdevicetype",
+  "name": "Apple Watch SE 3 (40mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 324,
+  "pixelHeight": 394,
+  "scale": 2,
+  "cornerRadius": 28.0,
+  "ppi": 326,
+  "model": [
+   7,
+   13
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Watch SE 3 (44mm).simdevicetype",
+  "name": "Apple Watch SE 3 (44mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 368,
+  "pixelHeight": 448,
+  "scale": 2,
+  "cornerRadius": 34.0,
+  "ppi": 326,
+  "model": [
+   7,
+   16
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Watch Series 10 (42mm).simdevicetype",
+  "name": "Apple Watch Series 10 (42mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 374,
+  "pixelHeight": 446,
+  "scale": 2,
+  "cornerRadius": 44.0,
+  "ppi": 326,
+  "model": [
+   7,
+   8
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Watch Series 10 (46mm).simdevicetype",
+  "name": "Apple Watch Series 10 (46mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 416,
+  "pixelHeight": 496,
+  "scale": 2,
+  "cornerRadius": 50.0,
+  "ppi": 326,
+  "model": [
+   7,
+   9
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Watch Series 11 (42mm).simdevicetype",
+  "name": "Apple Watch Series 11 (42mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 374,
+  "pixelHeight": 446,
+  "scale": 2,
+  "cornerRadius": 44.0,
+  "ppi": 326,
+  "model": [
+   7,
+   17
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Watch Series 11 (46mm).simdevicetype",
+  "name": "Apple Watch Series 11 (46mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 416,
+  "pixelHeight": 496,
+  "scale": 2,
+  "cornerRadius": 50.0,
+  "ppi": 326,
+  "model": [
+   7,
+   18
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Watch Series 12 (42mm).simdevicetype",
+  "name": "Apple Watch Series 12 (42mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 374,
+  "pixelHeight": 446,
+  "scale": 2,
+  "cornerRadius": 44.0,
+  "ppi": 326,
+  "model": [
+   8,
+   4
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Watch Series 12 (46mm).simdevicetype",
+  "name": "Apple Watch Series 12 (46mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 416,
+  "pixelHeight": 496,
+  "scale": 2,
+  "cornerRadius": 50.0,
+  "ppi": 326,
+  "model": [
+   8,
+   3
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Watch Series 2 (38mm).simdevicetype",
+  "name": "Apple Watch Series 2 (38mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 272,
+  "pixelHeight": 340,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   2,
+   3
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 2 (42mm).simdevicetype",
+  "name": "Apple Watch Series 2 (42mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 312,
+  "pixelHeight": 390,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   2,
+   4
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 3 (38mm).simdevicetype",
+  "name": "Apple Watch Series 3 (38mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 272,
+  "pixelHeight": 340,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   3,
+   3
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 3 (42mm).simdevicetype",
+  "name": "Apple Watch Series 3 (42mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 312,
+  "pixelHeight": 390,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   3,
+   4
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 4 (40mm).simdevicetype",
+  "name": "Apple Watch Series 4 (40mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 324,
+  "pixelHeight": 394,
+  "scale": 2,
+  "cornerRadius": 28.0,
+  "ppi": 326,
+  "model": [
+   4,
+   3
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 4 (44mm).simdevicetype",
+  "name": "Apple Watch Series 4 (44mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 368,
+  "pixelHeight": 448,
+  "scale": 2,
+  "cornerRadius": 34.0,
+  "ppi": 326,
+  "model": [
+   4,
+   4
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 5 (40mm).simdevicetype",
+  "name": "Apple Watch Series 5 (40mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 324,
+  "pixelHeight": 394,
+  "scale": 2,
+  "cornerRadius": 28.0,
+  "ppi": 326,
+  "model": [
+   5,
+   3
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 5 (44mm).simdevicetype",
+  "name": "Apple Watch Series 5 (44mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 368,
+  "pixelHeight": 448,
+  "scale": 2,
+  "cornerRadius": 34.0,
+  "ppi": 326,
+  "model": [
+   5,
+   4
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 6 (40mm).simdevicetype",
+  "name": "Apple Watch Series 6 (40mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 324,
+  "pixelHeight": 394,
+  "scale": 2,
+  "cornerRadius": 28.0,
+  "ppi": 326,
+  "model": [
+   6,
+   1
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 6 (44mm).simdevicetype",
+  "name": "Apple Watch Series 6 (44mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 368,
+  "pixelHeight": 448,
+  "scale": 2,
+  "cornerRadius": 34.0,
+  "ppi": 326,
+  "model": [
+   6,
+   2
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 7 (41mm).simdevicetype",
+  "name": "Apple Watch Series 7 (41mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 352,
+  "pixelHeight": 430,
+  "scale": 2,
+  "cornerRadius": 38.5,
+  "ppi": 326,
+  "model": [
+   6,
+   6
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 7 (45mm).simdevicetype",
+  "name": "Apple Watch Series 7 (45mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 396,
+  "pixelHeight": 484,
+  "scale": 2,
+  "cornerRadius": 42.5,
+  "ppi": 326,
+  "model": [
+   6,
+   9
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 8 (41mm).simdevicetype",
+  "name": "Apple Watch Series 8 (41mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 352,
+  "pixelHeight": 430,
+  "scale": 2,
+  "cornerRadius": 38.5,
+  "ppi": 326,
+  "model": [
+   6,
+   14
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 8 (45mm).simdevicetype",
+  "name": "Apple Watch Series 8 (45mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 396,
+  "pixelHeight": 484,
+  "scale": 2,
+  "cornerRadius": 42.5,
+  "ppi": 326,
+  "model": [
+   6,
+   15
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Series 9 (41mm).simdevicetype",
+  "name": "Apple Watch Series 9 (41mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 352,
+  "pixelHeight": 430,
+  "scale": 2,
+  "cornerRadius": 38.5,
+  "ppi": 326,
+  "model": [
+   7,
+   3
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Watch Series 9 (45mm).simdevicetype",
+  "name": "Apple Watch Series 9 (45mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 396,
+  "pixelHeight": 484,
+  "scale": 2,
+  "cornerRadius": 42.5,
+  "ppi": 326,
+  "model": [
+   7,
+   4
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Watch Ultra (49mm).simdevicetype",
+  "name": "Apple Watch Ultra (49mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 410,
+  "pixelHeight": 502,
+  "scale": 2,
+  "cornerRadius": 54.0,
+  "ppi": 326,
+  "model": [
+   6,
+   18
+  ],
+  "legacy": true
+ },
+ {
+  "id": "Apple Watch Ultra 2 (49mm).simdevicetype",
+  "name": "Apple Watch Ultra 2 (49mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 410,
+  "pixelHeight": 502,
+  "scale": 2,
+  "cornerRadius": 54.0,
+  "ppi": 326,
+  "model": [
+   7,
+   5
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Watch Ultra 3 (49mm).simdevicetype",
+  "name": "Apple Watch Ultra 3 (49mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 422,
+  "pixelHeight": 514,
+  "scale": 2,
+  "cornerRadius": 57.0,
+  "ppi": 326,
+  "model": [
+   7,
+   12
+  ],
+  "legacy": false
+ },
+ {
+  "id": "Apple Watch Ultra 4 (49mm).simdevicetype",
+  "name": "Apple Watch Ultra 4 (49mm)",
+  "family": "Apple Watch",
+  "pixelWidth": 422,
+  "pixelHeight": 514,
+  "scale": 2,
+  "cornerRadius": 57.0,
+  "ppi": 326,
+  "model": [
+   8,
+   1
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad (10th generation).simdevicetype",
+  "name": "iPad (10th generation)",
+  "family": "iPad",
+  "pixelWidth": 1640,
+  "pixelHeight": 2360,
+  "scale": 2,
+  "cornerRadius": 25.0,
+  "ppi": 264,
+  "model": [
+   13,
+   18
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad (5th generation).simdevicetype",
+  "name": "iPad (5th generation)",
+  "family": "iPad",
+  "pixelWidth": 1536,
+  "pixelHeight": 2048,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 264,
+  "model": [
+   6,
+   12
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPad (7th generation).simdevicetype",
+  "name": "iPad (7th generation)",
+  "family": "iPad",
+  "pixelWidth": 1620,
+  "pixelHeight": 2160,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 264,
+  "model": [
+   7,
+   12
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPad (8th generation).simdevicetype",
+  "name": "iPad (8th generation)",
+  "family": "iPad",
+  "pixelWidth": 1620,
+  "pixelHeight": 2160,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 264,
+  "model": [
+   11,
+   7
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPad (9th generation).simdevicetype",
+  "name": "iPad (9th generation)",
+  "family": "iPad",
+  "pixelWidth": 1620,
+  "pixelHeight": 2160,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 264,
+  "model": [
+   12,
+   2
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad (A16).simdevicetype",
+  "name": "iPad (A16)",
+  "family": "iPad",
+  "pixelWidth": 1640,
+  "pixelHeight": 2360,
+  "scale": 2,
+  "cornerRadius": 25.0,
+  "ppi": 264,
+  "model": [
+   15,
+   7
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Air (3rd generation).simdevicetype",
+  "name": "iPad Air (3rd generation)",
+  "family": "iPad",
+  "pixelWidth": 1668,
+  "pixelHeight": 2224,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   11,
+   3
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPad Air (4th generation).simdevicetype",
+  "name": "iPad Air (4th generation)",
+  "family": "iPad",
+  "pixelWidth": 1640,
+  "pixelHeight": 2360,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   13,
+   2
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Air (5th generation).simdevicetype",
+  "name": "iPad Air (5th generation)",
+  "family": "iPad",
+  "pixelWidth": 1640,
+  "pixelHeight": 2360,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   13,
+   17
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Air 11-inch (M2).simdevicetype",
+  "name": "iPad Air 11-inch (M2)",
+  "family": "iPad",
+  "pixelWidth": 1640,
+  "pixelHeight": 2360,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   14,
+   9
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Air 11-inch (M3).simdevicetype",
+  "name": "iPad Air 11-inch (M3)",
+  "family": "iPad",
+  "pixelWidth": 1640,
+  "pixelHeight": 2360,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   15,
+   3
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Air 11-inch (M4).simdevicetype",
+  "name": "iPad Air 11-inch (M4)",
+  "family": "iPad",
+  "pixelWidth": 1640,
+  "pixelHeight": 2360,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   16,
+   9
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Air 13-inch (M2).simdevicetype",
+  "name": "iPad Air 13-inch (M2)",
+  "family": "iPad",
+  "pixelWidth": 2048,
+  "pixelHeight": 2732,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   14,
+   11
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Air 13-inch (M3).simdevicetype",
+  "name": "iPad Air 13-inch (M3)",
+  "family": "iPad",
+  "pixelWidth": 2048,
+  "pixelHeight": 2732,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   15,
+   5
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Air 13-inch (M4).simdevicetype",
+  "name": "iPad Air 13-inch (M4)",
+  "family": "iPad",
+  "pixelWidth": 2048,
+  "pixelHeight": 2732,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   16,
+   11
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro (10.5-inch).simdevicetype",
+  "name": "iPad Pro (10.5-inch)",
+  "family": "iPad",
+  "pixelWidth": 1668,
+  "pixelHeight": 2224,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 264,
+  "model": [
+   7,
+   3
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPad Pro (11-inch) (1st generation).simdevicetype",
+  "name": "iPad Pro (11-inch) (1st generation)",
+  "family": "iPad",
+  "pixelWidth": 1668,
+  "pixelHeight": 2388,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   8,
+   1
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPad Pro (11-inch) (2nd generation).simdevicetype",
+  "name": "iPad Pro (11-inch) (2nd generation)",
+  "family": "iPad",
+  "pixelWidth": 1668,
+  "pixelHeight": 2388,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   8,
+   9
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro (11-inch) (3rd generation).simdevicetype",
+  "name": "iPad Pro (11-inch) (3rd generation)",
+  "family": "iPad",
+  "pixelWidth": 1668,
+  "pixelHeight": 2388,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   13,
+   5
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro (11-inch) (4th generation) (16GB).simdevicetype",
+  "name": "iPad Pro (11-inch) (4th generation) (16GB)",
+  "family": "iPad",
+  "pixelWidth": 1668,
+  "pixelHeight": 2388,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   14,
+   4
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro (11-inch) (4th generation).simdevicetype",
+  "name": "iPad Pro (11-inch) (4th generation)",
+  "family": "iPad",
+  "pixelWidth": 1668,
+  "pixelHeight": 2388,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   14,
+   3
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro (12.9-inch) (1st generation).simdevicetype",
+  "name": "iPad Pro (12.9-inch) (1st generation)",
+  "family": "iPad",
+  "pixelWidth": 2048,
+  "pixelHeight": 2732,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 264,
+  "model": [
+   6,
+   8
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPad Pro (12.9-inch) (2nd generation).simdevicetype",
+  "name": "iPad Pro (12.9-inch) (2nd generation)",
+  "family": "iPad",
+  "pixelWidth": 2048,
+  "pixelHeight": 2732,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 264,
+  "model": [
+   7,
+   1
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPad Pro (12.9-inch) (3rd generation).simdevicetype",
+  "name": "iPad Pro (12.9-inch) (3rd generation)",
+  "family": "iPad",
+  "pixelWidth": 2048,
+  "pixelHeight": 2732,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   8,
+   5
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPad Pro (12.9-inch) (4th generation).simdevicetype",
+  "name": "iPad Pro (12.9-inch) (4th generation)",
+  "family": "iPad",
+  "pixelWidth": 2048,
+  "pixelHeight": 2732,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   8,
+   12
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro (12.9-inch) (5th generation).simdevicetype",
+  "name": "iPad Pro (12.9-inch) (5th generation)",
+  "family": "iPad",
+  "pixelWidth": 2048,
+  "pixelHeight": 2732,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   13,
+   10
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro (12.9-inch) (6th generation) (16GB).simdevicetype",
+  "name": "iPad Pro (12.9-inch) (6th generation) (16GB)",
+  "family": "iPad",
+  "pixelWidth": 2048,
+  "pixelHeight": 2732,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   14,
+   5
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro (12.9-inch) (6th generation).simdevicetype",
+  "name": "iPad Pro (12.9-inch) (6th generation)",
+  "family": "iPad",
+  "pixelWidth": 2048,
+  "pixelHeight": 2732,
+  "scale": 2,
+  "cornerRadius": 18.0,
+  "ppi": 264,
+  "model": [
+   14,
+   5
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro 11-inch (M4) (16GB).simdevicetype",
+  "name": "iPad Pro 11-inch (M4) (16GB)",
+  "family": "iPad",
+  "pixelWidth": 1668,
+  "pixelHeight": 2420,
+  "scale": 2,
+  "cornerRadius": 30.0,
+  "ppi": 264,
+  "model": [
+   16,
+   4
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro 11-inch (M4).simdevicetype",
+  "name": "iPad Pro 11-inch (M4)",
+  "family": "iPad",
+  "pixelWidth": 1668,
+  "pixelHeight": 2420,
+  "scale": 2,
+  "cornerRadius": 30.0,
+  "ppi": 264,
+  "model": [
+   16,
+   4
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro 11-inch (M5) (16GB).simdevicetype",
+  "name": "iPad Pro 11-inch (M5) (16GB)",
+  "family": "iPad",
+  "pixelWidth": 1668,
+  "pixelHeight": 2420,
+  "scale": 2,
+  "cornerRadius": 30.0,
+  "ppi": 264,
+  "model": [
+   17,
+   2
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro 11-inch (M5).simdevicetype",
+  "name": "iPad Pro 11-inch (M5)",
+  "family": "iPad",
+  "pixelWidth": 1668,
+  "pixelHeight": 2420,
+  "scale": 2,
+  "cornerRadius": 30.0,
+  "ppi": 264,
+  "model": [
+   17,
+   2
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro 13-inch (M4) (16GB).simdevicetype",
+  "name": "iPad Pro 13-inch (M4) (16GB)",
+  "family": "iPad",
+  "pixelWidth": 2064,
+  "pixelHeight": 2752,
+  "scale": 2,
+  "cornerRadius": 30.0,
+  "ppi": 264,
+  "model": [
+   16,
+   6
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro 13-inch (M4).simdevicetype",
+  "name": "iPad Pro 13-inch (M4)",
+  "family": "iPad",
+  "pixelWidth": 2064,
+  "pixelHeight": 2752,
+  "scale": 2,
+  "cornerRadius": 30.0,
+  "ppi": 264,
+  "model": [
+   16,
+   6
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro 13-inch (M5) (16GB).simdevicetype",
+  "name": "iPad Pro 13-inch (M5) (16GB)",
+  "family": "iPad",
+  "pixelWidth": 2064,
+  "pixelHeight": 2752,
+  "scale": 2,
+  "cornerRadius": 30.0,
+  "ppi": 264,
+  "model": [
+   17,
+   4
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad Pro 13-inch (M5).simdevicetype",
+  "name": "iPad Pro 13-inch (M5)",
+  "family": "iPad",
+  "pixelWidth": 2064,
+  "pixelHeight": 2752,
+  "scale": 2,
+  "cornerRadius": 30.0,
+  "ppi": 264,
+  "model": [
+   17,
+   4
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad mini (5th generation).simdevicetype",
+  "name": "iPad mini (5th generation)",
+  "family": "iPad",
+  "pixelWidth": 1536,
+  "pixelHeight": 2048,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   11,
+   1
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPad mini (6th generation).simdevicetype",
+  "name": "iPad mini (6th generation)",
+  "family": "iPad",
+  "pixelWidth": 1488,
+  "pixelHeight": 2266,
+  "scale": 2,
+  "cornerRadius": 21.5,
+  "ppi": 326,
+  "model": [
+   14,
+   1
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad mini (A17 Pro).simdevicetype",
+  "name": "iPad mini (A17 Pro)",
+  "family": "iPad",
+  "pixelWidth": 1488,
+  "pixelHeight": 2266,
+  "scale": 2,
+  "cornerRadius": 21.5,
+  "ppi": 326,
+  "model": [
+   16,
+   2
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad mini (A20 Pro).simdevicetype",
+  "name": "iPad mini (A20 Pro)",
+  "family": "iPad",
+  "pixelWidth": 1512,
+  "pixelHeight": 2316,
+  "scale": 2,
+  "cornerRadius": 47.0,
+  "ppi": 326,
+  "model": [
+   19,
+   2
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPad mini 4.simdevicetype",
+  "name": "iPad mini 4",
+  "family": "iPad",
+  "pixelWidth": 1536,
+  "pixelHeight": 2048,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   5,
+   1
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPhone 11 Pro Max.simdevicetype",
+  "name": "iPhone 11 Pro Max",
+  "family": "iPhone",
+  "pixelWidth": 1242,
+  "pixelHeight": 2688,
+  "scale": 3,
+  "cornerRadius": 39.0,
+  "ppi": 458,
+  "model": [
+   12,
+   5
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 11 Pro.simdevicetype",
+  "name": "iPhone 11 Pro",
+  "family": "iPhone",
+  "pixelWidth": 1125,
+  "pixelHeight": 2436,
+  "scale": 3,
+  "cornerRadius": 39.0,
+  "ppi": 458,
+  "model": [
+   12,
+   3
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 11.simdevicetype",
+  "name": "iPhone 11",
+  "family": "iPhone",
+  "pixelWidth": 828,
+  "pixelHeight": 1792,
+  "scale": 2,
+  "cornerRadius": 41.5,
+  "ppi": 326,
+  "model": [
+   12,
+   1
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 12 Pro Max.simdevicetype",
+  "name": "iPhone 12 Pro Max",
+  "family": "iPhone",
+  "pixelWidth": 1284,
+  "pixelHeight": 2778,
+  "scale": 3,
+  "cornerRadius": 53.0,
+  "ppi": 458,
+  "model": [
+   13,
+   4
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 12 Pro.simdevicetype",
+  "name": "iPhone 12 Pro",
+  "family": "iPhone",
+  "pixelWidth": 1170,
+  "pixelHeight": 2532,
+  "scale": 3,
+  "cornerRadius": 47.0,
+  "ppi": 460,
+  "model": [
+   13,
+   3
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 12 mini.simdevicetype",
+  "name": "iPhone 12 mini",
+  "family": "iPhone",
+  "pixelWidth": 1080,
+  "pixelHeight": 2340,
+  "scale": 3,
+  "cornerRadius": 44.0,
+  "ppi": 476,
+  "model": [
+   13,
+   1
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 12.simdevicetype",
+  "name": "iPhone 12",
+  "family": "iPhone",
+  "pixelWidth": 1170,
+  "pixelHeight": 2532,
+  "scale": 3,
+  "cornerRadius": 47.0,
+  "ppi": 460,
+  "model": [
+   13,
+   2
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 13 Pro Max.simdevicetype",
+  "name": "iPhone 13 Pro Max",
+  "family": "iPhone",
+  "pixelWidth": 1284,
+  "pixelHeight": 2778,
+  "scale": 3,
+  "cornerRadius": 53.33333206176758,
+  "ppi": 458,
+  "model": [
+   14,
+   3
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 13 Pro.simdevicetype",
+  "name": "iPhone 13 Pro",
+  "family": "iPhone",
+  "pixelWidth": 1170,
+  "pixelHeight": 2532,
+  "scale": 3,
+  "cornerRadius": 47.33333206176758,
+  "ppi": 460,
+  "model": [
+   14,
+   2
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 13 mini.simdevicetype",
+  "name": "iPhone 13 mini",
+  "family": "iPhone",
+  "pixelWidth": 1080,
+  "pixelHeight": 2340,
+  "scale": 3,
+  "cornerRadius": 44.0,
+  "ppi": 476,
+  "model": [
+   14,
+   4
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 13.simdevicetype",
+  "name": "iPhone 13",
+  "family": "iPhone",
+  "pixelWidth": 1170,
+  "pixelHeight": 2532,
+  "scale": 3,
+  "cornerRadius": 47.33333206176758,
+  "ppi": 460,
+  "model": [
+   14,
+   5
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 14 Plus.simdevicetype",
+  "name": "iPhone 14 Plus",
+  "family": "iPhone",
+  "pixelWidth": 1284,
+  "pixelHeight": 2778,
+  "scale": 3,
+  "cornerRadius": 53.33333206176758,
+  "ppi": 458,
+  "model": [
+   14,
+   8
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 14 Pro Max.simdevicetype",
+  "name": "iPhone 14 Pro Max",
+  "family": "iPhone",
+  "pixelWidth": 1290,
+  "pixelHeight": 2796,
+  "scale": 3,
+  "cornerRadius": 55.0,
+  "ppi": 460,
+  "model": [
+   15,
+   3
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 14 Pro.simdevicetype",
+  "name": "iPhone 14 Pro",
+  "family": "iPhone",
+  "pixelWidth": 1179,
+  "pixelHeight": 2556,
+  "scale": 3,
+  "cornerRadius": 55.0,
+  "ppi": 460,
+  "model": [
+   15,
+   2
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 14.simdevicetype",
+  "name": "iPhone 14",
+  "family": "iPhone",
+  "pixelWidth": 1170,
+  "pixelHeight": 2532,
+  "scale": 3,
+  "cornerRadius": 47.33333206176758,
+  "ppi": 460,
+  "model": [
+   14,
+   7
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 15 Plus.simdevicetype",
+  "name": "iPhone 15 Plus",
+  "family": "iPhone",
+  "pixelWidth": 1290,
+  "pixelHeight": 2796,
+  "scale": 3,
+  "cornerRadius": 55.0,
+  "ppi": 460,
+  "model": [
+   15,
+   5
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 15 Pro Max.simdevicetype",
+  "name": "iPhone 15 Pro Max",
+  "family": "iPhone",
+  "pixelWidth": 1290,
+  "pixelHeight": 2796,
+  "scale": 3,
+  "cornerRadius": 55.0,
+  "ppi": 460,
+  "model": [
+   16,
+   2
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 15 Pro.simdevicetype",
+  "name": "iPhone 15 Pro",
+  "family": "iPhone",
+  "pixelWidth": 1179,
+  "pixelHeight": 2556,
+  "scale": 3,
+  "cornerRadius": 55.0,
+  "ppi": 460,
+  "model": [
+   16,
+   1
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 15.simdevicetype",
+  "name": "iPhone 15",
+  "family": "iPhone",
+  "pixelWidth": 1179,
+  "pixelHeight": 2556,
+  "scale": 3,
+  "cornerRadius": 55.0,
+  "ppi": 460,
+  "model": [
+   15,
+   4
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 16 Plus.simdevicetype",
+  "name": "iPhone 16 Plus",
+  "family": "iPhone",
+  "pixelWidth": 1290,
+  "pixelHeight": 2796,
+  "scale": 3,
+  "cornerRadius": 55.0,
+  "ppi": 460,
+  "model": [
+   17,
+   4
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 16 Pro Max.simdevicetype",
+  "name": "iPhone 16 Pro Max",
+  "family": "iPhone",
+  "pixelWidth": 1320,
+  "pixelHeight": 2868,
+  "scale": 3,
+  "cornerRadius": 62.0,
+  "ppi": 460,
+  "model": [
+   17,
+   2
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 16 Pro.simdevicetype",
+  "name": "iPhone 16 Pro",
+  "family": "iPhone",
+  "pixelWidth": 1206,
+  "pixelHeight": 2622,
+  "scale": 3,
+  "cornerRadius": 62.0,
+  "ppi": 460,
+  "model": [
+   17,
+   1
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 16.simdevicetype",
+  "name": "iPhone 16",
+  "family": "iPhone",
+  "pixelWidth": 1179,
+  "pixelHeight": 2556,
+  "scale": 3,
+  "cornerRadius": 55.0,
+  "ppi": 460,
+  "model": [
+   17,
+   3
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 16e.simdevicetype",
+  "name": "iPhone 16e",
+  "family": "iPhone",
+  "pixelWidth": 1170,
+  "pixelHeight": 2532,
+  "scale": 3,
+  "cornerRadius": 47.33333206176758,
+  "ppi": 460,
+  "model": [
+   17,
+   5
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 17 Pro Max.simdevicetype",
+  "name": "iPhone 17 Pro Max",
+  "family": "iPhone",
+  "pixelWidth": 1320,
+  "pixelHeight": 2868,
+  "scale": 3,
+  "cornerRadius": 62.0,
+  "ppi": 460,
+  "model": [
+   18,
+   2
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 17 Pro.simdevicetype",
+  "name": "iPhone 17 Pro",
+  "family": "iPhone",
+  "pixelWidth": 1206,
+  "pixelHeight": 2622,
+  "scale": 3,
+  "cornerRadius": 62.0,
+  "ppi": 460,
+  "model": [
+   18,
+   1
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 17.simdevicetype",
+  "name": "iPhone 17",
+  "family": "iPhone",
+  "pixelWidth": 1206,
+  "pixelHeight": 2622,
+  "scale": 3,
+  "cornerRadius": 62.0,
+  "ppi": 460,
+  "model": [
+   18,
+   3
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 17e.simdevicetype",
+  "name": "iPhone 17e",
+  "family": "iPhone",
+  "pixelWidth": 1170,
+  "pixelHeight": 2532,
+  "scale": 3,
+  "cornerRadius": 47.33333206176758,
+  "ppi": 460,
+  "model": [
+   18,
+   5
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 18 Pro Max.simdevicetype",
+  "name": "iPhone 18 Pro Max",
+  "family": "iPhone",
+  "pixelWidth": 1320,
+  "pixelHeight": 2868,
+  "scale": 3,
+  "cornerRadius": 62.0,
+  "ppi": 460,
+  "model": [
+   19,
+   3
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 18 Pro.simdevicetype",
+  "name": "iPhone 18 Pro",
+  "family": "iPhone",
+  "pixelWidth": 1206,
+  "pixelHeight": 2622,
+  "scale": 3,
+  "cornerRadius": 62.0,
+  "ppi": 460,
+  "model": [
+   19,
+   2
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone 6s Plus.simdevicetype",
+  "name": "iPhone 6s Plus",
+  "family": "iPhone",
+  "pixelWidth": 1242,
+  "pixelHeight": 2208,
+  "scale": 3,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   8,
+   2
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPhone 7 Plus.simdevicetype",
+  "name": "iPhone 7 Plus",
+  "family": "iPhone",
+  "pixelWidth": 1242,
+  "pixelHeight": 2208,
+  "scale": 3,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   9,
+   2
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPhone 8 Plus.simdevicetype",
+  "name": "iPhone 8 Plus",
+  "family": "iPhone",
+  "pixelWidth": 1242,
+  "pixelHeight": 2208,
+  "scale": 3,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   10,
+   5
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPhone 8.simdevicetype",
+  "name": "iPhone 8",
+  "family": "iPhone",
+  "pixelWidth": 750,
+  "pixelHeight": 1334,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   10,
+   4
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPhone Air.simdevicetype",
+  "name": "iPhone Air",
+  "family": "iPhone",
+  "pixelWidth": 1260,
+  "pixelHeight": 2736,
+  "scale": 3,
+  "cornerRadius": 62.0,
+  "ppi": 460,
+  "model": [
+   18,
+   4
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone Duo.simdevicetype",
+  "name": "iPhone Duo",
+  "family": "iPhone",
+  "pixelWidth": 1398,
+  "pixelHeight": 2034,
+  "scale": 3,
+  "cornerRadius": 59.0,
+  "ppi": 460,
+  "model": [
+   19,
+   4
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone SE (1st generation).simdevicetype",
+  "name": "iPhone SE (1st generation)",
+  "family": "iPhone",
+  "pixelWidth": 640,
+  "pixelHeight": 1136,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   8,
+   4
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPhone SE (2nd generation).simdevicetype",
+  "name": "iPhone SE (2nd generation)",
+  "family": "iPhone",
+  "pixelWidth": 750,
+  "pixelHeight": 1334,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   12,
+   8
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone SE (3rd generation).simdevicetype",
+  "name": "iPhone SE (3rd generation)",
+  "family": "iPhone",
+  "pixelWidth": 750,
+  "pixelHeight": 1334,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   14,
+   6
+  ],
+  "legacy": false
+ },
+ {
+  "id": "iPhone X.simdevicetype",
+  "name": "iPhone X",
+  "family": "iPhone",
+  "pixelWidth": 1125,
+  "pixelHeight": 2436,
+  "scale": 3,
+  "cornerRadius": 39.0,
+  "ppi": 458,
+  "model": [
+   10,
+   6
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPhone Xs Max.simdevicetype",
+  "name": "iPhone Xs Max",
+  "family": "iPhone",
+  "pixelWidth": 1242,
+  "pixelHeight": 2688,
+  "scale": 3,
+  "cornerRadius": 39.0,
+  "ppi": 458,
+  "model": [
+   11,
+   4
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPhone Xs.simdevicetype",
+  "name": "iPhone Xs",
+  "family": "iPhone",
+  "pixelWidth": 1125,
+  "pixelHeight": 2436,
+  "scale": 3,
+  "cornerRadius": 39.0,
+  "ppi": 458,
+  "model": [
+   11,
+   2
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPhone X\u0280.simdevicetype",
+  "name": "iPhone X\u0280",
+  "family": "iPhone",
+  "pixelWidth": 828,
+  "pixelHeight": 1792,
+  "scale": 2,
+  "cornerRadius": 41.5,
+  "ppi": 326,
+  "model": [
+   11,
+   8
+  ],
+  "legacy": true
+ },
+ {
+  "id": "iPod touch (7th generation).simdevicetype",
+  "name": "iPod touch (7th generation)",
+  "family": "Other",
+  "pixelWidth": 640,
+  "pixelHeight": 1136,
+  "scale": 2,
+  "cornerRadius": 0.0,
+  "ppi": 326,
+  "model": [
+   9,
+   1
+  ],
+  "legacy": true
+ }
+]

@@ -1,0 +1,20 @@
+Mac Aesthetic
+=============
+
+Live, native previews of macOS design: Liquid Glass, materials, system colours, contrast, typography,
+controls, shapes and device sizes. Every swatch has the SwiftUI, AppKit or UIKit code to make it.
+Change the background, light or dark, and the tint in the toolbar to see how each one reacts.
+Pin swatches to compare them side by side.
+
+Needs macOS 26 (Tahoe) or later on an Apple silicon or Intel Mac.
+
+Installing
+1. Drag "Mac Aesthetic.app" into your Applications folder.
+2. Open it. The first time, macOS says it can't check the app for malicious software, because it
+   isn't notarized by Apple. Click Done (not Move to Trash).
+3. Open System Settings > Privacy & Security, scroll down, and click "Open Anyway" next to
+   "Mac Aesthetic was blocked". Confirm with your password or Touch ID.
+After that it opens normally.
+
+Keys
+Command-1 to Command-9 switch pages. Command-F filters swatches.

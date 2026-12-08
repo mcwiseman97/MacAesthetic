@@ -1,86 +1,150 @@
 import AppKit
-import SwiftData
 import SwiftUI
 
-// MacAesthetic
-//   MacAesthetic                      the app
-//   APP_STORE=<file> MacAesthetic     use another database (tests, experiments)
-//   APP_SNAPSHOT=<dir> MacAesthetic   save a PNG of every sidebar page and Settings tab in light and dark mode, then quit
-//   APP_SEED=1 MacAesthetic           fill an empty /tmp store with sample items (tools/snap.sh)
-//   MacAesthetic --selftest           run the self-test on a /tmp store and quit with 0 or 1 (tools/selftest.sh)
-//   APP_ACCENT=<id> MacAesthetic      run with another accent from Theme.all (UI/Theme.swift)
-//   APP_GRID=1 MacAesthetic           draw the 8 pt grid and the layout probes over the window
-
+/// Mac Aesthetic: live, native previews of Liquid Glass, materials, colours, type, controls and devices,
+/// each with the code to reproduce it. One window; the app quits when it closes.
 @main
 struct MacAestheticApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
-    @State private var model = AppModel(container: Store.makeContainer())
+    @State private var model = LabModel.shared
 
     var body: some Scene {
-        Window("MacAesthetic", id: "main") {
-            ContentView()
+        Window("Mac Aesthetic", id: "main") {
+            LabWindow()
                 .environment(model)
-                .themed()
-                .overlay { if GridOverlay.enabled { GridOverlay() } }
-                .frame(minWidth: 760, minHeight: 480)
+                .frame(minWidth: 900, minHeight: 600)
         }
-        .modelContainer(model.container)
-        .defaultSize(width: 1100, height: 720)
+        .defaultSize(width: 1180, height: 780)
         .windowToolbarStyle(.unified)
         .commands {
-            SidebarCommands()
-            ToolbarCommands()
-            CommandGroup(replacing: .newItem) {
-                Button("New Item") { model.addItem() }
-                    .keyboardShortcut("n")
+            CommandGroup(replacing: .newItem) {}
+            CommandMenu("Go") {
+                ForEach(Array(LabSection.allCases.enumerated()), id: \.element) { index, section in
+                    Button(section.title) { model.section = section }
+                        .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
+                }
             }
         }
-
-        Settings {
-            SettingsView()
-                .environment(model)
-                .themed()
-        }
-        .windowResizability(.contentSize)
     }
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        // Started from a terminal, the process is not a foreground app yet.
-        NSApp.setActivationPolicy(.regular)
+        // Open on a page from the command line: `open -a "Mac Aesthetic" --args -section glass`.
+        if let raw = UserDefaults.standard.string(forKey: "section") { LabModel.shared.open(raw) }
+        // `--args -appearance dark` (or light) for screenshots.
+        if let raw = UserDefaults.standard.string(forKey: "appearance"), let a = LabAppearance(rawValue: raw) {
+            LabModel.shared.appearance = a
+        }
         NSApp.activate()
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+}
 
-    /// The self-test's result becomes the exit code, after a normal quit.
-    func applicationWillTerminate(_ notification: Notification) {
-        if SelfTest.requested { exit(SelfTest.exitCode) }
+struct LabWindow: View {
+    @Environment(LabModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        NavigationSplitView {
+            List(selection: $model.section) {
+                Section("Materials & Glass") {
+                    row(.glass); row(.materials)
+                }
+                Section("Style") {
+                    row(.colors); row(.contrast); row(.typography)
+                }
+                Section("Components") {
+                    row(.controls); row(.shapes); row(.devices)
+                }
+                Section {
+                    row(.compare).badge(model.pinned.count)
+                }
+            }
+            .navigationSplitViewColumnWidth(min: 190, ideal: 210)
+        } detail: {
+            ScrollView {
+                page(model.section ?? .glass)
+                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .navigationTitle(model.section?.title ?? "Mac Aesthetic")
+            .navigationSubtitle(model.section?.subtitle ?? "")
+            .toolbar { LabToolbar() }
+            .searchable(text: $model.search, placement: .toolbar, prompt: "Filter swatches")
+        }
+        .preferredColorScheme(model.appearance.scheme)
+        .overlay(alignment: .bottom) { CopyToast() }
+    }
+
+    private func row(_ section: LabSection) -> some View {
+        Label(section.title, systemImage: section.symbol).tag(section)
+    }
+
+    @ViewBuilder
+    private func page(_ section: LabSection) -> some View {
+        switch section {
+        case .glass: GlassPage()
+        case .materials: MaterialsPage()
+        case .colors: ColorsPage()
+        case .contrast: ContrastPage()
+        case .typography: TypographyPage()
+        case .controls: ControlsPage()
+        case .shapes: ShapesPage()
+        case .devices: DevicesPage()
+        case .compare: ComparePage()
+        }
     }
 }
 
-/// Where the data lives: ~/Library/Application Support/MacAesthetic/MacAesthetic.store
-enum Store {
-    /// True when APP_STORE points somewhere else (tests, snapshots, seed data).
-    static var isOverridden: Bool {
-        !(ProcessInfo.processInfo.environment["APP_STORE"] ?? "").isEmpty
-    }
+/// Window-wide settings every preview reads: what sits behind it, light or dark, the tint.
+struct LabToolbar: ToolbarContent {
+    @Environment(LabModel.self) private var model
 
-    static var url: URL {
-        if let path = ProcessInfo.processInfo.environment["APP_STORE"], !path.isEmpty {
-            return URL(fileURLWithPath: path)
+    var body: some ToolbarContent {
+        @Bindable var model = model
+        ToolbarItemGroup(placement: .primaryAction) {
+            Menu {
+                Picker("Background", selection: $model.background) {
+                    ForEach(LabBackground.allCases) { bg in
+                        Label(bg.title, systemImage: bg.symbol).tag(bg)
+                    }
+                }
+                .pickerStyle(.inline)
+            } label: {
+                Label(model.background.title, systemImage: model.background.symbol).labelStyle(.titleAndIcon)
+            }
+            .help("What the previews sit on. Glass looks different on every background.")
+            if model.background == .custom {
+                Button("Choose Image…", systemImage: "photo") { model.chooseImage() }
+                Button("Capture Window…", systemImage: "macwindow.badge.plus") { model.captureWindow() }
+                    .help("Click any window, such as your app, to use it as the background.")
+            }
+            Picker("Appearance", selection: $model.appearance) {
+                ForEach(LabAppearance.allCases) { Image(systemName: $0.symbol).help($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            ColorPicker("Tint", selection: $model.tint, supportsOpacity: true)
+                .labelsHidden()
+                .frame(width: 34)
+                .help("Tint used by tinted glass, prominent buttons and accents")
         }
-        let dir = URL.applicationSupportDirectory.appending(path: "MacAesthetic", directoryHint: .isDirectory)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir.appending(path: "MacAesthetic.store")
     }
+}
 
-    static func makeContainer() -> ModelContainer {
-        do {
-            return try ModelContainer(for: Item.self, configurations: ModelConfiguration(url: url))
-        } catch {
-            fatalError("Could not open the database at \(url.path): \(error)")
+/// Brief confirmation after copying code.
+struct CopyToast: View {
+    @Environment(LabModel.self) private var model
+
+    var body: some View {
+        if let message = model.toast {
+            Label(message, systemImage: "checkmark.circle.fill")
+                .font(.callout.weight(.medium))
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .glassEffect()
+                .padding(.bottom, 18)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
         }
     }
 }
