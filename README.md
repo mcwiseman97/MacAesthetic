@@ -105,11 +105,14 @@ The app is signed with Developer ID and notarized by Apple, so it opens without 
 ```bash
 ./build.sh --open               # build, install to ~/Applications, and open
 ./build.sh --share              # also write dist/Mac Aesthetic.zip with a read-me
-./build.sh --notarize --share   # sign with Developer ID, notarize and staple (see docs/Notarizing.md)
+./build.sh --dmg                # also write dist/Mac Aesthetic.dmg, a styled drag-to-Applications installer
+./build.sh --notarize --share --dmg   # sign with Developer ID, notarize and staple both (see docs/Notarizing.md)
 ```
 
 Needs Xcode 26 or later (for the Swift 6.2 toolchain, `actool` and the Metal compiler). There is no Xcode
 project: it's a Swift package, and `build.sh` wraps the binary in an app bundle and compiles the Metal shaders.
+The installer's background is drawn by `tools/make_dmg_background.swift`; its icon positions must match the
+Finder layout in `build.sh`.
 
 ## License
 
