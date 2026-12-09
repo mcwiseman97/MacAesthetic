@@ -82,10 +82,7 @@ struct VisualEffect: NSViewRepresentable {
 struct MaterialsPage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            PageSection(title: "SwiftUI Materials", note: "Blur plus vibrancy: secondary and tertiary text stay readable.")
-            SwatchGrid(swatches: Array(MaterialSwatches.all.prefix(MaterialSwatches.swiftUI.count)))
-            PageSection(title: "AppKit Visual Effect Materials", note: "Named by purpose. Shown blending within the window.")
-            SwatchGrid(swatches: Array(MaterialSwatches.all.dropFirst(MaterialSwatches.swiftUI.count)))
+            CatalogSections(section: .materials)
         }
     }
 }

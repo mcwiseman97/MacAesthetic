@@ -243,16 +243,7 @@ struct ControlsPage: View {
             .pickerStyle(.segmented)
             .fixedSize()
 
-            PageSection(title: "Buttons", note: "Glass styles are shown on the background you pick in the toolbar.")
-            SwatchGrid(swatches: ControlSwatches.buttons, minWidth: 250)
-            PageSection(title: "Toggles")
-            SwatchGrid(swatches: ControlSwatches.toggles)
-            PageSection(title: "Pickers")
-            SwatchGrid(swatches: ControlSwatches.pickers, minWidth: 260)
-            PageSection(title: "Inputs")
-            SwatchGrid(swatches: ControlSwatches.inputs, minWidth: 260)
-            PageSection(title: "Progress and Gauges")
-            SwatchGrid(swatches: ControlSwatches.progress)
+            CatalogSections(section: .controls)
         }
     }
 }

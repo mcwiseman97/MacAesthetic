@@ -17,4 +17,4 @@ Installing
 After that it opens normally.
 
 Keys
-Command-1 to Command-9 switch pages. Command-F filters swatches.
+Command-1 to Command-0 switch pages. Command-F searches everything.

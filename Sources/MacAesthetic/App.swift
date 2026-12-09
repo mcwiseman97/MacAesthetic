@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Mac Aesthetic: live, native previews of Liquid Glass, materials, colours, type, controls and devices,
+/// Mac Aesthetic: live, native previews of colour, type, symbols, shapes, Liquid Glass, materials, controls and devices,
 /// each with the code to reproduce it. One window; the app quits when it closes.
 @main
 struct MacAestheticApp: App {
@@ -20,8 +20,12 @@ struct MacAestheticApp: App {
             CommandGroup(replacing: .newItem) {}
             CommandMenu("Go") {
                 ForEach(Array(LabSection.allCases.enumerated()), id: \.element) { index, section in
-                    Button(section.title) { model.section = section }
-                        .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
+                    Button(section.title) {
+                        model.search = ""
+                        model.section = section
+                    }
+                    // ⌘1–⌘9, then ⌘0 for the tenth.
+                    .keyboardShortcut(KeyEquivalent(Character("\((index + 1) % 10)")), modifiers: .command)
                 }
             }
         }
@@ -36,6 +40,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let raw = UserDefaults.standard.string(forKey: "appearance"), let a = LabAppearance(rawValue: raw) {
             LabModel.shared.appearance = a
         }
+        // `--args -search glass` and `-previewState disabled`, for checking those views.
+        if let q = UserDefaults.standard.string(forKey: "search") { LabModel.shared.search = q }
+        if let raw = UserDefaults.standard.string(forKey: "previewState"), let st = PreviewState(rawValue: raw) {
+            LabModel.shared.previewState = st
+        }
+        if let name = UserDefaults.standard.string(forKey: "symbol") { LabModel.shared.symbolName = name }
         NSApp.activate()
     }
 
@@ -49,30 +59,39 @@ struct LabWindow: View {
         @Bindable var model = model
         NavigationSplitView {
             List(selection: $model.section) {
-                Section("Materials & Glass") {
-                    row(.glass); row(.materials)
-                }
-                Section("Style") {
-                    row(.colors); row(.contrast); row(.typography)
-                }
-                Section("Components") {
-                    row(.controls); row(.shapes); row(.devices)
+                ForEach(LabSection.groups, id: \.self) { group in
+                    Section(group) {
+                        ForEach(LabSection.allCases.filter { $0.group == group }) { row($0) }
+                    }
                 }
                 Section {
                     row(.compare).badge(model.pinned.count)
                 }
             }
+            .onChange(of: model.section) { model.search = "" }
             .navigationSplitViewColumnWidth(min: 190, ideal: 210)
         } detail: {
-            ScrollView {
-                page(model.section ?? .glass)
+            let searching = !model.search.trimmingCharacters(in: .whitespaces).isEmpty
+            ScrollViewReader { proxy in
+                ScrollView {
+                    Group {
+                        if searching { SearchResults() } else { page(model.section ?? .glass) }
+                    }
                     .padding(20)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .task {
+                    // `--args -scrollTo "symbols/Effects"` opens scrolled to a heading, for checking long pages.
+                    if let target = UserDefaults.standard.string(forKey: "scrollTo") {
+                        try? await Task.sleep(for: .seconds(0.6))
+                        proxy.scrollTo(target, anchor: .top)
+                    }
+                }
             }
-            .navigationTitle(model.section?.title ?? "Mac Aesthetic")
-            .navigationSubtitle(model.section?.subtitle ?? "")
+            .navigationTitle(searching ? "Search" : model.section?.title ?? "Mac Aesthetic")
+            .navigationSubtitle(searching ? "Every page" : model.section?.subtitle ?? "")
             .toolbar { LabToolbar() }
-            .searchable(text: $model.search, placement: .toolbar, prompt: "Filter swatches")
+            .searchable(text: $model.search, placement: .toolbar, prompt: "Search everything")
         }
         .preferredColorScheme(model.appearance.scheme)
         .overlay(alignment: .bottom) { CopyToast() }
@@ -90,6 +109,7 @@ struct LabWindow: View {
         case .colors: ColorsPage()
         case .contrast: ContrastPage()
         case .typography: TypographyPage()
+        case .symbols: SymbolsPage()
         case .controls: ControlsPage()
         case .shapes: ShapesPage()
         case .devices: DevicesPage()
@@ -116,6 +136,15 @@ struct LabToolbar: ToolbarContent {
                 Label(model.background.title, systemImage: model.background.symbol).labelStyle(.titleAndIcon)
             }
             .help("What the previews sit on. Glass looks different on every background.")
+            Menu {
+                Picker("State", selection: $model.previewState) {
+                    ForEach(PreviewState.allCases) { Label($0.title, systemImage: $0.symbol).tag($0) }
+                }
+                .pickerStyle(.inline)
+            } label: {
+                Label(model.previewState.title, systemImage: model.previewState.symbol).labelStyle(.titleAndIcon)
+            }
+            .help("Show every preview normal, disabled, or as it looks in a window that isn't in front")
             if model.background == .custom {
                 Button("Choose Image…", systemImage: "photo") { model.chooseImage() }
                 Button("Capture Window…", systemImage: "macwindow.badge.plus") { model.captureWindow() }

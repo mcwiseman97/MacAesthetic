@@ -127,27 +127,7 @@ struct TypographyPage: View {
             .padding(14)
             .background(.background.secondary, in: .rect(cornerRadius: 14))
 
-            PageSection(title: "Designs")
-            SwatchGrid(swatches: FontDesignChoice.allCases.map { d in
-                Swatch("font.design.\(d.rawValue)", d.rawValue.capitalized, height: 90, background: false,
-                       code: { _ in .swiftUI(".font(.system(.title2, design: .\(d.rawValue)))") }) {
-                    WithModel { m in Text(m.sampleText).font(.system(.title2, design: d.design)).lineLimit(2) }
-                }
-            })
-            PageSection(title: "Weights")
-            SwatchGrid(swatches: weightChoices.map { name, w in
-                Swatch("font.weight.\(name)", name.capitalized, height: 70, background: false,
-                       code: { _ in .swiftUI(".fontWeight(.\(name))") }) {
-                    WithModel { m in Text(m.sampleText).font(.title3).fontWeight(w).lineLimit(1) }
-                }
-            }, minWidth: 200)
-            PageSection(title: "Widths")
-            SwatchGrid(swatches: FontWidthChoice.allCases.map { wd in
-                Swatch("font.width.\(wd.rawValue)", wd.rawValue.capitalized, height: 70, background: false,
-                       code: { _ in .swiftUI(".fontWidth(.\(wd.rawValue))") }) {
-                    WithModel { m in Text(m.sampleText).font(.title3.weight(.semibold)).fontWidth(wd.width).lineLimit(1) }
-                }
-            })
+            CatalogSections(section: .typography)
         }
     }
 
@@ -184,5 +164,41 @@ struct CodeButtons: View {
         .menuStyle(.borderlessButton)
         .fixedSize()
         .help("Copy SwiftUI code")
+    }
+}
+
+enum TypographySwatches {
+    static var designs: [Swatch] {
+        FontDesignChoice.allCases.map { d in
+            Swatch("font.design.\(d.rawValue)", d.rawValue.capitalized, height: 90, background: false,
+                   code: { _ in SwatchCode(swiftUI: ".font(.system(.title2, design: .\(d.rawValue)))",
+                                           appKit: d == .default ? "NSFont.preferredFont(forTextStyle: .title2)"
+                                               : "NSFont(descriptor: NSFont.preferredFont(forTextStyle: .title2).fontDescriptor.withDesign(.\(d.rawValue))!, size: 0)",
+                                           uiKit: d == .default ? "UIFont.preferredFont(forTextStyle: .title2)"
+                                               : "UIFont(descriptor: UIFont.preferredFont(forTextStyle: .title2).fontDescriptor.withDesign(.\(d.rawValue))!, size: 0)") }) {
+                WithModel { m in Text(m.sampleText).font(.system(.title2, design: d.design)).lineLimit(2) }
+            }
+        }
+    }
+
+    static var weights: [Swatch] {
+        weightChoices.map { name, w in
+            Swatch("font.weight.\(name)", name.capitalized, height: 70, background: false,
+                   code: { _ in SwatchCode(swiftUI: ".fontWeight(.\(name))", appKit: "NSFont.systemFont(ofSize: 17, weight: .\(name))",
+                                           uiKit: "UIFont.systemFont(ofSize: 17, weight: .\(name))") }) {
+                WithModel { m in Text(m.sampleText).font(.title3).fontWeight(w).lineLimit(1) }
+            }
+        }
+    }
+
+    static var widths: [Swatch] {
+        FontWidthChoice.allCases.map { wd in
+            Swatch("font.width.\(wd.rawValue)", wd.rawValue.capitalized, height: 70, background: false,
+                   code: { _ in SwatchCode(swiftUI: ".fontWidth(.\(wd.rawValue))",
+                                           appKit: "NSFont.systemFont(ofSize: 17, weight: .semibold, width: .\(wd.rawValue))",
+                                           uiKit: "UIFont.systemFont(ofSize: 17, weight: .semibold, width: .\(wd.rawValue))") }) {
+                WithModel { m in Text(m.sampleText).font(.title3.weight(.semibold)).fontWidth(wd.width).lineLimit(1) }
+            }
+        }
     }
 }

@@ -357,16 +357,7 @@ struct GlassPage: View {
 
             accessibilityNote
 
-            PageSection(title: "Variants")
-            SwatchGrid(swatches: GlassSwatches.variants)
-            PageSection(title: "Shapes")
-            SwatchGrid(swatches: GlassSwatches.shapes)
-            PageSection(title: "Containers", note: "Group nearby glass so it blends, unites and morphs.")
-            SwatchGrid(swatches: GlassSwatches.containers, minWidth: 300)
-            PageSection(title: "Buttons")
-            SwatchGrid(swatches: GlassSwatches.buttons)
-            PageSection(title: "AppKit", note: "NSGlassEffectView, for AppKit windows and toolbars.")
-            SwatchGrid(swatches: GlassSwatches.appKitViews)
+            CatalogSections(section: .glass)
         }
     }
 

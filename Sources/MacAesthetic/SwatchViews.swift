@@ -6,9 +6,11 @@ struct SwatchGrid: View {
     @Environment(LabModel.self) private var model
     let swatches: [Swatch]
     var minWidth: CGFloat = 230
+    /// Off when the caller already filtered (search results).
+    var filters = true
 
     var body: some View {
-        let visible = swatches.filter(model.matches)
+        let visible = filters ? swatches.filter(model.matches) : swatches
         if visible.isEmpty {
             ContentUnavailableView.search(text: model.search)
         } else {
@@ -31,10 +33,14 @@ struct SwatchCard: View {
                 if swatch.showsBackground { LabBackgroundView() }
                 swatch.preview()
                     .padding(12)
+                    .modifier(PreviewStateModifier(state: model.previewState))
             }
             .frame(height: swatch.height)
             .frame(maxWidth: .infinity)
             .clipShape(.rect(cornerRadius: 12))
+            .overlay(alignment: .topTrailing) {
+                if let badge = swatch.badge { AvailabilityBadge(text: badge).padding(6) }
+            }
             .padding(6)
 
             HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -71,6 +77,33 @@ struct SwatchCard: View {
             if let s = code.uiKit { Button("Copy UIKit") { model.copy(s, label: "UIKit") } }
             Divider()
             Button(model.isPinned(swatch.id) ? "Unpin" : "Pin to Compare") { model.togglePin(swatch.id) }
+        }
+    }
+}
+
+/// Where an API is available, when that's newer than macOS 14 and iOS 17, or which framework it's from.
+struct AvailabilityBadge: View {
+    let text: String
+    var body: some View {
+        Text(text)
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .background(.regularMaterial, in: .capsule)
+            .fixedSize()
+            .help(text.hasPrefix("AppKit") ? "AppKit API, on the Mac only" : "Needs \(text.replacingOccurrences(of: "+", with: "")) or later, and the matching iOS release")
+    }
+}
+
+/// The toolbar's state switch, applied to each preview.
+struct PreviewStateModifier: ViewModifier {
+    let state: PreviewState
+    func body(content: Content) -> some View {
+        switch state {
+        case .normal: content
+        case .disabled: content.disabled(true)
+        case .inactive: content.environment(\.controlActiveState, .inactive)
         }
     }
 }

@@ -9,8 +9,12 @@ and the two are now separate.
 ## Layout
 
 - `Sources/MacAesthetic/` the app. `App.swift` has the window, menus and toolbar; `Model.swift` the pages,
-  backgrounds and shared state; one file per page (`GlassPage.swift`, `ColorsPage.swift`, …);
-  `SwatchViews.swift` the swatch card, backgrounds and code menu.
+  backgrounds and shared state; `Catalog.swift` every swatch group by page, which pages (`CatalogSections`),
+  search (`SearchResults`) and Compare all read; one file per page (`GlassPage.swift`, `ColorsPage.swift`,
+  `ColorExtras.swift`, `SymbolsPage.swift`, …); `SwatchViews.swift` the swatch card, badges, backgrounds and code menu.
+- Adding swatches: build them in the page's `…Swatches` enum, then list the group in `Catalog.groups`. A group's
+  `badge` marks APIs newer than macOS 14 / iOS 17 ("macOS 26+") or framework-only ones ("AppKit").
+- `SymbolCatalog` reads the symbol list macOS ships in CoreGlyphs.bundle (names, categories, keywords, availability).
 - `Package.swift` a Swift package (Swift 6 language mode, main-actor default). There is no Xcode project.
 - `build.sh` builds a universal binary, signs, and installs `~/Applications/Mac Aesthetic.app`.
 - `Icon/AppIcon.icon` the app icon (Icon Composer: JSON plus SVG layers). `tools/make_icon.sh` compiles it,
@@ -23,7 +27,8 @@ and the two are now separate.
 
 - `./build.sh` builds and installs; `--open` restarts the app; `--share` also writes `dist/Mac Aesthetic.zip`.
 - Launch options for checking pages: `open -a "Mac Aesthetic" --args -section glass -appearance dark`.
-  Sections: glass, materials, colors, contrast, typography, controls, shapes, devices, compare.
+  Sections: colors, contrast, typography, symbols, shapes, glass, materials, controls, devices, compare.
+  Also `-scrollTo "colors/Gradients"` (page/heading), `-search bordered`, `-previewState disabled|inactive`, `-symbol bell.fill`.
   `-bundledDevices YES` shows the device list a Mac without Xcode gets.
 - After a UI change, look at every page in light and dark before calling it done.
 

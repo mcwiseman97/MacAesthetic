@@ -117,13 +117,21 @@ struct ColorsPage: View {
     @State private var assetSource = ""
 
     var body: some View {
+        @Bindable var model = model
         VStack(alignment: .leading, spacing: 18) {
-            PageSection(title: "System Colors", note: "Each resolves differently in light, dark and high contrast.")
-            SwatchGrid(swatches: ColorSwatches.systemSwatches, minWidth: 300)
-            PageSection(title: "Semantic Colors", note: "Use these instead of fixed colours so your UI adapts.")
-            SwatchGrid(swatches: ColorSwatches.semanticSwatches, minWidth: 300)
-            PageSection(title: "Foreground Hierarchy")
-            SwatchGrid(swatches: ColorSwatches.hierarchical)
+            HStack(spacing: 14) {
+                Text("Gradients, meshes and palettes use the toolbar tint and a second colour.")
+                    .font(.callout).foregroundStyle(.secondary)
+                Spacer()
+                ColorPicker("Second Colour", selection: $model.secondColor, supportsOpacity: false)
+                Button("Swap", systemImage: "arrow.left.arrow.right") {
+                    (model.tint, model.secondColor) = (model.secondColor, model.tint)
+                }
+                .help("Swap the tint and the second colour")
+            }
+            .padding(12)
+            .background(.background.secondary, in: .rect(cornerRadius: 12))
+            CatalogSections(section: .colors)
             PageSection(title: "Your Asset Catalog", note: assetSource.isEmpty ? "Colours from a project's .xcassets." : assetSource) {
                 Button("Open Asset Catalog…", systemImage: "folder") { openCatalog() }
             }

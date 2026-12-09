@@ -64,7 +64,7 @@ struct ShapesPage: View {
         @Bindable var model = model
         VStack(alignment: .leading, spacing: 18) {
             LabeledSlider(title: "Corner radius", value: $model.cornerRadius, range: 0...40).frame(maxWidth: 320)
-            SwatchGrid(swatches: ShapeSwatches.all)
+            CatalogSections(section: .shapes)
         }
     }
 }
@@ -235,18 +235,11 @@ struct DeviceOutline: View {
 
 // MARK: - Compare
 
-enum AllSwatches {
-    @MainActor static var all: [Swatch] {
-        GlassSwatches.all + MaterialSwatches.all + ColorSwatches.systemSwatches + ColorSwatches.semanticSwatches
-            + ColorSwatches.hierarchical + ControlSwatches.all + ShapeSwatches.all
-    }
-}
-
 struct ComparePage: View {
     @Environment(LabModel.self) private var model
 
     var body: some View {
-        let byID = Dictionary(AllSwatches.all.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let byID = Dictionary(Catalog.all.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let pinned = model.pinned.compactMap { byID[$0] }
         VStack(alignment: .leading, spacing: 14) {
             if pinned.isEmpty {
