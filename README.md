@@ -78,6 +78,7 @@ accessibility. Every swatch is live and native, and gives you the code to make i
   iOS only (with the code, since the Mac can't draw it). Drawings of things a card can't host, such as window
   styles, say "Approximated".
 - **Preview state**: show every swatch normal, disabled, or as it looks in a window that isn't in front.
+- **Keyboard**: ⌘1–⌘9 and ⌥⌘1–⌥⌘9 switch pages (the Go menu lists them all), ⌘F searches everything.
 - Change the background behind the previews (wallpaper, vivid gradient, photo, busy text, stripes or your own
   image), switch light or dark, and pick a tint from the toolbar to see how everything reacts.
 
@@ -90,11 +91,12 @@ accessibility. Every swatch is live and native, and gives you the code to make i
 | ![SF Symbols browser and rendering modes](docs/screenshots/symbols-light.png) | ![Gradients built from your tint, dark](docs/screenshots/gradients-dark.png) |
 | ![Materials over a vivid gradient, dark](docs/screenshots/materials-dark.png) | ![System colours in light and dark](docs/screenshots/colors-light.png) |
 | ![Contrast checker, dark](docs/screenshots/contrast-dark.png) | ![Text styles at macOS and iOS sizes](docs/screenshots/typography-light.png) |
+| ![Grouped and column forms, dark](docs/screenshots/forms-dark.png) | ![Device screen sizes](docs/screenshots/devices-light.png) |
 
 ## Download
 
-Get `Mac-Aesthetic-1.0.zip` from [Releases](../../releases), unzip it, and drag **Mac Aesthetic** into
-Applications. Requires macOS 26 or later, on Apple silicon or Intel.
+Get `Mac-Aesthetic-1.1.zip` from the [latest release](../../releases/latest), unzip it, and drag **Mac Aesthetic**
+into Applications. Requires macOS 26 or later, on Apple silicon or Intel.
 
 Until a notarized build is published, macOS blocks the first launch: click Done, then open System Settings >
 Privacy & Security and click **Open Anyway**. The read-me in the zip walks through it.
@@ -107,5 +109,5 @@ Privacy & Security and click **Open Anyway**. The read-me in the zip walks throu
 ./build.sh --notarize --share   # sign with Developer ID, notarize and staple (see docs/Notarizing.md)
 ```
 
-Needs Xcode 26 or later (for the Swift 6.2 toolchain, `actool` and the Metal compiler). There is no Xcode project: it's a Swift
-package, and `build.sh` wraps the binary in an app bundle.
+Needs Xcode 26 or later (for the Swift 6.2 toolchain, `actool` and the Metal compiler). There is no Xcode
+project: it's a Swift package, and `build.sh` wraps the binary in an app bundle and compiles the Metal shaders.
