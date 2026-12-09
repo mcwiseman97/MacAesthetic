@@ -170,7 +170,7 @@ struct StatefulPicker: View {
             Label("Gallery", systemImage: "photo.on.rectangle").tag("gallery")
         }
         switch style {
-        case "segmented": picker.pickerStyle(.segmented).frame(width: 220)
+        case "segmented": picker.pickerStyle(.segmented).fixedSize()
         case "radioGroup": picker.pickerStyle(.radioGroup)
         case "palette": picker.pickerStyle(.palette).labelStyle(.iconOnly)
         case "inline": picker.pickerStyle(.inline)
@@ -225,25 +225,4 @@ struct StatefulDate: View {
 struct StatefulColor: View {
     @State private var color = Color.blue
     var body: some View { ColorPicker("Accent", selection: $color).fixedSize() }
-}
-
-struct ControlsPage: View {
-    @Environment(LabModel.self) private var model
-
-    var body: some View {
-        @Bindable var model = model
-        VStack(alignment: .leading, spacing: 18) {
-            Picker("Control Size", selection: $model.controlSize) {
-                Text("Mini").tag(ControlSize.mini)
-                Text("Small").tag(ControlSize.small)
-                Text("Regular").tag(ControlSize.regular)
-                Text("Large").tag(ControlSize.large)
-                Text("Extra Large").tag(ControlSize.extraLarge)
-            }
-            .pickerStyle(.segmented)
-            .fixedSize()
-
-            CatalogSections(section: .controls)
-        }
-    }
 }

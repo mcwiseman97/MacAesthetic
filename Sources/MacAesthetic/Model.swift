@@ -4,8 +4,8 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 enum LabSection: String, CaseIterable, Identifiable, Hashable {
-    // Sidebar order; ⌘1–⌘9 and ⌘0 follow it.
-    case colors, contrast, typography, symbols, shapes, glass, materials, controls, devices, compare
+    // Sidebar order; ⌘1–⌘9, then ⌥⌘1–⌥⌘9, follow it.
+    case colors, contrast, typography, symbols, shapes, glass, materials, buttons, textInput, selection, devices, compare
 
     var id: String { rawValue }
 
@@ -16,7 +16,7 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .colors, .contrast, .typography, .symbols, .shapes: "Foundations"
         case .glass, .materials: "Surfaces"
-        case .controls: "Controls"
+        case .buttons, .textInput, .selection: "Controls"
         case .devices: "Reference"
         case .compare: nil
         }
@@ -30,7 +30,9 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .contrast: "Contrast"
         case .typography: "Typography"
         case .symbols: "SF Symbols"
-        case .controls: "Controls"
+        case .buttons: "Buttons"
+        case .textInput: "Text Input"
+        case .selection: "Selection & Status"
         case .shapes: "Shapes & Spacing"
         case .devices: "Devices"
         case .compare: "Compare"
@@ -45,7 +47,9 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .contrast: "WCAG contrast between two colours"
         case .typography: "Text styles, designs, widths and weights"
         case .symbols: "Rendering modes, weights, variants, effects and every symbol"
-        case .controls: "Every control style at every size"
+        case .buttons: "Styles, roles, shapes, menus, custom styles and AppKit bezels"
+        case .textInput: "Fields, formats, editors, search, tokens and suggestions"
+        case .selection: "Toggles, pickers, dates, sliders, progress and level indicators"
         case .shapes: "Corner styles, concentric shapes and spacing"
         case .devices: "Screen sizes, scale and corner radius of Apple devices"
         case .compare: "Pinned swatches side by side"
@@ -60,7 +64,9 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .contrast: "circle.lefthalf.filled"
         case .typography: "textformat"
         case .symbols: "star.square.on.square"
-        case .controls: "slider.horizontal.3"
+        case .buttons: "hand.tap"
+        case .textInput: "character.cursor.ibeam"
+        case .selection: "switch.2"
         case .shapes: "square.on.circle"
         case .devices: "iphone"
         case .compare: "pin"
@@ -219,7 +225,8 @@ final class LabModel {
     private static func stored(_ key: String) -> String? { UserDefaults.standard.string(forKey: key) }
 
     func open(_ raw: String) {
-        if let s = LabSection(rawValue: raw.lowercased()) { section = s }
+        let key = raw == "controls" ? "buttons" : raw
+        if let s = LabSection.allCases.first(where: { $0.rawValue.lowercased() == key.lowercased() }) { section = s }
     }
 
     func isPinned(_ id: String) -> Bool { pinned.contains(id) }

@@ -190,7 +190,7 @@ extension ColorSwatches {
             },
             Swatch("gradient.automatic", "Automatic", caption: "A subtle system gradient from one colour, as on app icons and widgets.",
                    height: 120, background: false,
-                   code: { m in .swiftUI(".fill(\(m.tint.swiftLiteral).gradient)\n// or .foregroundStyle(.tint.gradient)") }) {
+                   code: { m in .swiftUI(".fill(\(m.tint.swiftLiteral).gradient)\n// or Color.accentColor.gradient") }) {
                 WithModel { m in
                     HStack(spacing: 10) {
                         RoundedRectangle(cornerRadius: 14, style: .continuous).fill(m.tint.gradient)

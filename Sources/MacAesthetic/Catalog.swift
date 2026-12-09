@@ -72,16 +72,35 @@ enum Catalog {
                         badge: "AppKit", Array(MaterialSwatches.all.dropFirst(MaterialSwatches.swiftUI.count))),
 
             // Controls
-            SwatchGroup(.controls, "Buttons", note: "Glass styles are shown on the background you pick in the toolbar.",
+            SwatchGroup(.buttons, "Styles", note: "Glass styles are shown on the background you pick in the toolbar.",
                         minWidth: 250, ControlSwatches.buttons.map { s in
                             var s = s
                             if s.id.hasPrefix("button.style.glass") { s.badge = "macOS 26+" }
                             return s
                         }),
-            SwatchGroup(.controls, "Toggles", ControlSwatches.toggles),
-            SwatchGroup(.controls, "Pickers", minWidth: 260, ControlSwatches.pickers),
-            SwatchGroup(.controls, "Inputs", minWidth: 260, ControlSwatches.inputs),
-            SwatchGroup(.controls, "Progress and Gauges", ControlSwatches.progress),
+            SwatchGroup(.buttons, "Roles", minWidth: 250, ButtonSwatches.roles),
+            SwatchGroup(.buttons, "Border Shapes", minWidth: 250, ButtonSwatches.shapes),
+            SwatchGroup(.buttons, "Tint, Width and Content", minWidth: 250, ButtonSwatches.tintAndSizing),
+            SwatchGroup(.buttons, "Groups and Menus", minWidth: 250, ButtonSwatches.groupsAndMenus),
+            SwatchGroup(.buttons, "Special Buttons", ButtonSwatches.special),
+            SwatchGroup(.buttons, "Custom Styles", note: "Your own ButtonStyle: press, hover and shape. Hold one down.",
+                        minWidth: 280, ButtonSwatches.custom),
+            SwatchGroup(.buttons, "AppKit Bezel Styles", note: "NSButton's looks, for AppKit windows.", minWidth: 200,
+                        ButtonSwatches.appKitBezels),
+            SwatchGroup(.textInput, "Text Fields", minWidth: 260, TextInputSwatches.fields),
+            SwatchGroup(.textInput, "Secure and Formatted", minWidth: 240, TextInputSwatches.formatted),
+            SwatchGroup(.textInput, "Multi-line", minWidth: 280, TextInputSwatches.multiline),
+            SwatchGroup(.textInput, "Search, Suggestions and Tokens", minWidth: 260, TextInputSwatches.searchAndTokens),
+            SwatchGroup(.textInput, "AppKit Fields", minWidth: 260, TextInputSwatches.appKitFields),
+            SwatchGroup(.selection, "Toggles", SelectionSwatches.toggles),
+            SwatchGroup(.selection, "Pickers and Segments", minWidth: 260, SelectionSwatches.pickers),
+            SwatchGroup(.selection, "Dates and Times", minWidth: 260, SelectionSwatches.dates),
+            SwatchGroup(.selection, "Sliders and Steppers", minWidth: 240, SelectionSwatches.slidersAndSteppers),
+            SwatchGroup(.selection, "Colour Wells", SelectionSwatches.colorWells),
+            SwatchGroup(.selection, "Progress and Gauges", SelectionSwatches.progress),
+            SwatchGroup(.selection, "Level Indicators", minWidth: 220, SelectionSwatches.levelIndicators),
+            SwatchGroup(.selection, "iOS Only", note: "Styles the Mac can't draw, with their code.", minWidth: 220,
+                        SelectionSwatches.iOSOnly),
         ]
     }
 

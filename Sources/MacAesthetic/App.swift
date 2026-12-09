@@ -24,8 +24,9 @@ struct MacAestheticApp: App {
                         model.search = ""
                         model.section = section
                     }
-                    // ⌘1–⌘9, then ⌘0 for the tenth.
-                    .keyboardShortcut(KeyEquivalent(Character("\((index + 1) % 10)")), modifiers: .command)
+                    // ⌘1–⌘9 for the first nine pages, ⌥⌘1–⌥⌘9 for the next nine.
+                    .keyboardShortcut(KeyEquivalent(Character("\(index % 9 + 1)")),
+                                      modifiers: index < 9 ? .command : [.command, .option])
                 }
             }
         }
@@ -110,7 +111,7 @@ struct LabWindow: View {
         case .contrast: ContrastPage()
         case .typography: TypographyPage()
         case .symbols: SymbolsPage()
-        case .controls: ControlsPage()
+        case .buttons, .textInput, .selection: ControlPage(section: section)
         case .shapes: ShapesPage()
         case .devices: DevicesPage()
         case .compare: ComparePage()
