@@ -95,8 +95,11 @@ accessibility. Every swatch is live and native, and gives you the code to make i
 
 ## Download
 
-Get `Mac-Aesthetic-1.1.zip` from the [latest release](../../releases/latest), unzip it, and drag **Mac Aesthetic**
-into Applications. Requires macOS 26 or later, on Apple silicon or Intel.
+Get `Mac-Aesthetic-1.1.dmg` from the [latest release](../../releases/latest), open it, and drag **Mac Aesthetic**
+into Applications. Prefer a zip? `Mac-Aesthetic-1.1.zip` has the same app. Requires macOS 26 or later, on Apple
+silicon or Intel.
+
+<img src="docs/screenshots/installer.png" width="440" alt="The installer window: drag Mac Aesthetic into Applications">
 
 The app is signed with Developer ID and notarized by Apple, so it opens without any warnings.
 
