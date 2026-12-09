@@ -5,12 +5,12 @@ import UniformTypeIdentifiers
 
 enum LabSection: String, CaseIterable, Identifiable, Hashable {
     // Sidebar order; ⌘1–⌘9, then ⌥⌘1–⌥⌘9, follow it.
-    case colors, contrast, typography, symbols, shapes, layout, glass, materials, effects, buttons, textInput, selection, lists, forms, navigation, animation, transitions, devices, compare
+    case colors, contrast, typography, symbols, shapes, layout, glass, materials, effects, buttons, textInput, selection, lists, forms, navigation, animation, transitions, themes, accessibility, devices, compare
 
     var id: String { rawValue }
 
     /// Sidebar group headings, in order.
-    static let groups = ["Foundations", "Surfaces", "Controls", "Structure", "Motion", "Reference"]
+    static let groups = ["Foundations", "Surfaces", "Controls", "Structure", "Motion", "Design System", "Reference"]
 
     var group: String? {
         switch self {
@@ -19,6 +19,7 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .buttons, .textInput, .selection: "Controls"
         case .lists, .forms, .navigation: "Structure"
         case .animation, .transitions: "Motion"
+        case .themes, .accessibility: "Design System"
         case .devices: "Reference"
         case .compare: nil
         }
@@ -40,6 +41,8 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .navigation: "Navigation"
         case .animation: "Animation"
         case .transitions: "Transitions"
+        case .themes: "Themes"
+        case .accessibility: "Accessibility"
         case .shapes: "Shapes"
         case .layout: "Layout"
         case .effects: "Depth & Effects"
@@ -64,6 +67,8 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .navigation: "Split views, tabs, window styles, toolbars and presentations"
         case .animation: "Curves, springs, phase and keyframe animators, Core Animation"
         case .transitions: "Insertion and removal, custom transitions, content transitions"
+        case .themes: "Build a theme, preview it light and dark, export Swift, JSON or CSS"
+        case .accessibility: "Contrast, text size, colour blindness, motion, VoiceOver and focus"
         case .shapes: "Built-in and custom shapes, strokes, corners and boolean operations"
         case .layout: "Stacks, alignment, sizing, spacing, adaptive and custom layouts"
         case .effects: "Shadows, blur, masks, blend modes, colour effects, 3D and Metal shaders"
@@ -88,6 +93,8 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .navigation: "macwindow"
         case .animation: "point.bottomleft.forward.to.point.topright.scurvepath"
         case .transitions: "square.stack.3d.forward.dottedline"
+        case .themes: "paintbrush.pointed"
+        case .accessibility: "accessibility"
         case .shapes: "square.on.circle"
         case .layout: "rectangle.3.group"
         case .effects: "camera.filters"
@@ -243,6 +250,8 @@ final class LabModel {
     var containerSpacing: Double = 24
     var itemGap: Double = 16
     var controlSize: ControlSize = .regular
+    /// The theme being built on the Themes page.
+    var theme = Theme.presets[1]
     /// Playback speed for the Motion pages' loops.
     var motionSpeed: Double = 1
     var sampleText = "The quick brown fox jumps over the lazy dog"

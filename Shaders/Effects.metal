@@ -56,3 +56,23 @@ using namespace metal;
     half b = layer.sample(position - float2(amount, 0.0)).b;
     return half4(r, c.g, b, c.a);
 }
+
+// colorEffect: simulates colour vision deficiency (Machado, Oliveira and Fernandes 2009, full severity).
+// kind 0 protanopia, 1 deuteranopia, 2 tritanopia, 3 achromatopsia.
+[[ stitchable ]] half4 colorblind(float2 position, half4 color, float kind) {
+    half3 c = color.a > 0.0h ? color.rgb / color.a : half3(0.0h);
+    half3 out;
+    if (kind < 0.5) {
+        out = half3x3(half3(0.152286h, 0.114503h, -0.003882h), half3(1.052583h, 0.786281h, -0.048116h),
+                      half3(-0.204868h, 0.099216h, 1.051998h)) * c;
+    } else if (kind < 1.5) {
+        out = half3x3(half3(0.367322h, 0.280085h, -0.011820h), half3(0.860646h, 0.672501h, 0.042940h),
+                      half3(-0.227968h, 0.047413h, 0.968881h)) * c;
+    } else if (kind < 2.5) {
+        out = half3x3(half3(1.255528h, -0.078411h, 0.004733h), half3(-0.076749h, 0.930809h, 0.691367h),
+                      half3(-0.178779h, 0.147602h, 0.303900h)) * c;
+    } else {
+        out = half3(dot(c, half3(0.299h, 0.587h, 0.114h)));
+    }
+    return half4(clamp(out, 0.0h, 1.0h) * color.a, color.a);
+}

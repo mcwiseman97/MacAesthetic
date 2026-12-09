@@ -145,6 +145,12 @@ enum Catalog {
             SwatchGroup(.transitions, "Content Transitions", minWidth: 260, MotionSwatches.contentTransitions),
             SwatchGroup(.transitions, "iOS Only", note: "Styles the Mac can't draw, with their code.", minWidth: 220,
                         MotionSwatches.iOSOnly),
+            // Design System
+            SwatchGroup(.themes, "Presets", note: "Each card's code is a complete theme file.", minWidth: 280, ThemeSwatches.presets),
+            SwatchGroup(.accessibility, "Vision", minWidth: 400, AccessibilitySwatches.vision),
+            SwatchGroup(.accessibility, "Colour Blindness", note: "Simulated with a Metal shader. Left as designed, right as seen.",
+                        minWidth: 400, AccessibilitySwatches.colourBlindness),
+            SwatchGroup(.accessibility, "Motion and Interaction", minWidth: 280, AccessibilitySwatches.interaction),
         ]
     }
 
