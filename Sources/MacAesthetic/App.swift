@@ -112,6 +112,7 @@ struct LabWindow: View {
         case .typography: TypographyPage()
         case .symbols: SymbolsPage()
         case .buttons, .textInput, .selection: ControlPage(section: section)
+        case .lists, .forms, .navigation: CatalogSections(section: section)
         case .shapes: ShapesPage()
         case .devices: DevicesPage()
         case .compare: ComparePage()

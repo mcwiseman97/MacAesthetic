@@ -101,6 +101,21 @@ enum Catalog {
             SwatchGroup(.selection, "Level Indicators", minWidth: 220, SelectionSwatches.levelIndicators),
             SwatchGroup(.selection, "iOS Only", note: "Styles the Mac can't draw, with their code.", minWidth: 220,
                         SelectionSwatches.iOSOnly),
+            // Structure
+            SwatchGroup(.lists, "List Styles", note: "Live lists: click to select.", minWidth: 250, StructureSwatches.listStyles),
+            SwatchGroup(.lists, "Rows", minWidth: 260, StructureSwatches.listRows),
+            SwatchGroup(.lists, "Tables", minWidth: 350, StructureSwatches.tables),
+            SwatchGroup(.lists, "Grids", minWidth: 290, StructureSwatches.grids),
+            SwatchGroup(.forms, "Form Styles", minWidth: 360, StructureSwatches.forms),
+            SwatchGroup(.forms, "Containers", minWidth: 300, StructureSwatches.containers),
+            SwatchGroup(.navigation, "Split Views and Stacks", minWidth: 360, StructureSwatches.splits),
+            SwatchGroup(.navigation, "Tabs", minWidth: 340, StructureSwatches.tabs),
+            SwatchGroup(.navigation, "Window Styles", note: "Drawn: a window style applies to a whole window, so these are pictures of each.",
+                        minWidth: 310, StructureSwatches.windowStyles),
+            SwatchGroup(.navigation, "Presentations", minWidth: 220, StructureSwatches.presentations),
+            SwatchGroup(.navigation, "Toolbars and Panels", minWidth: 260, StructureSwatches.toolbars),
+            SwatchGroup(.navigation, "iOS Only", note: "Styles the Mac can't draw, with their code.", minWidth: 220,
+                        StructureSwatches.iOSOnly),
         ]
     }
 

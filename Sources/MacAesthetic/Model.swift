@@ -5,18 +5,19 @@ import UniformTypeIdentifiers
 
 enum LabSection: String, CaseIterable, Identifiable, Hashable {
     // Sidebar order; ⌘1–⌘9, then ⌥⌘1–⌥⌘9, follow it.
-    case colors, contrast, typography, symbols, shapes, glass, materials, buttons, textInput, selection, devices, compare
+    case colors, contrast, typography, symbols, shapes, glass, materials, buttons, textInput, selection, lists, forms, navigation, devices, compare
 
     var id: String { rawValue }
 
     /// Sidebar group headings, in order.
-    static let groups = ["Foundations", "Surfaces", "Controls", "Reference"]
+    static let groups = ["Foundations", "Surfaces", "Controls", "Structure", "Reference"]
 
     var group: String? {
         switch self {
         case .colors, .contrast, .typography, .symbols, .shapes: "Foundations"
         case .glass, .materials: "Surfaces"
         case .buttons, .textInput, .selection: "Controls"
+        case .lists, .forms, .navigation: "Structure"
         case .devices: "Reference"
         case .compare: nil
         }
@@ -33,6 +34,9 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .buttons: "Buttons"
         case .textInput: "Text Input"
         case .selection: "Selection & Status"
+        case .lists: "Lists & Tables"
+        case .forms: "Forms"
+        case .navigation: "Windows & Navigation"
         case .shapes: "Shapes & Spacing"
         case .devices: "Devices"
         case .compare: "Compare"
@@ -50,6 +54,9 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .buttons: "Styles, roles, shapes, menus, custom styles and AppKit bezels"
         case .textInput: "Fields, formats, editors, search, tokens and suggestions"
         case .selection: "Toggles, pickers, dates, sliders, progress and level indicators"
+        case .lists: "List styles, rows, outlines, tables and grids"
+        case .forms: "Grouped and column forms, labelled values and containers"
+        case .navigation: "Split views, tabs, window styles, toolbars and presentations"
         case .shapes: "Corner styles, concentric shapes and spacing"
         case .devices: "Screen sizes, scale and corner radius of Apple devices"
         case .compare: "Pinned swatches side by side"
@@ -67,6 +74,9 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .buttons: "hand.tap"
         case .textInput: "character.cursor.ibeam"
         case .selection: "switch.2"
+        case .lists: "list.bullet.rectangle"
+        case .forms: "list.bullet.clipboard"
+        case .navigation: "macwindow"
         case .shapes: "square.on.circle"
         case .devices: "iphone"
         case .compare: "pin"
