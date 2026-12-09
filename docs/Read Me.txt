@@ -1,8 +1,9 @@
 Mac Aesthetic
 =============
 
-Live, native previews of macOS design: Liquid Glass, materials, system colours, contrast, typography,
-controls, shapes and device sizes. Every swatch has the SwiftUI, AppKit or UIKit code to make it.
+Live, native previews of macOS design across 21 pages: colour, type, SF Symbols, shapes, layout,
+Liquid Glass, materials, effects and shaders, every control, lists, forms, windows, motion, themes
+and accessibility. Every swatch has the SwiftUI, AppKit or UIKit code to make it.
 Change the background, light or dark, and the tint in the toolbar to see how each one reacts.
 Pin swatches to compare them side by side.
 
@@ -17,4 +18,5 @@ Installing
 After that it opens normally.
 
 Keys
-Command-1 to Command-0 switch pages. Command-F searches everything.
+Command-1 to Command-9, then Option-Command-1 to Option-Command-9, switch pages (see the Go menu).
+Command-F searches everything.
