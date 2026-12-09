@@ -111,3 +111,17 @@ Privacy & Security and click **Open Anyway**. The read-me in the zip walks throu
 
 Needs Xcode 26 or later (for the Swift 6.2 toolchain, `actool` and the Metal compiler). There is no Xcode
 project: it's a Swift package, and `build.sh` wraps the binary in an app bundle and compiles the Metal shaders.
+
+## License
+
+Mac Aesthetic is released under the [MIT License](LICENSE).
+
+The code snippets the app shows and copies, and the shaders in `Shaders/Effects.metal`, are yours to use in any
+project, open or closed, free or paid, with no credit needed. The MIT notice applies when you copy the app's own
+source.
+
+SF Symbols, Liquid Glass and the system materials and colours belong to Apple. The app draws them from macOS at
+runtime and includes none of them; using them in your own apps is covered by Apple's terms. Device sizes in
+`Data/devices.json` come from the simulator profiles that Xcode installs.
+
+Mac Aesthetic is not made or endorsed by Apple. Mac, macOS, SF Symbols and Liquid Glass are trademarks of Apple Inc.

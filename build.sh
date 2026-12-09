@@ -117,6 +117,7 @@ if [[ " $* " == *" --share "* ]]; then
   else
     cp "$here/docs/Read Me.txt" "$dist/$display/"
   fi
+  cp "$here/LICENSE" "$dist/$display/LICENSE.txt"
   (cd "$dist" && ditto -c -k --sequesterRsrc --keepParent "$display" "$display.zip")
   rm -rf "$dist/$display"
   echo "shareable: $dist/$display.zip"

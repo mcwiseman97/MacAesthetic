@@ -20,3 +20,7 @@ After that it opens normally.
 Keys
 Command-1 to Command-9, then Option-Command-1 to Option-Command-9, switch pages (see the Go menu).
 Command-F searches everything.
+
+License
+MIT: see LICENSE.txt. The code the app shows you is free to use in your own apps, no credit needed.
+The source is at https://github.com/mcwiseman97/MacAesthetic.
