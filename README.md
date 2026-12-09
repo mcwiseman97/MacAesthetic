@@ -98,8 +98,7 @@ accessibility. Every swatch is live and native, and gives you the code to make i
 Get `Mac-Aesthetic-1.1.zip` from the [latest release](../../releases/latest), unzip it, and drag **Mac Aesthetic**
 into Applications. Requires macOS 26 or later, on Apple silicon or Intel.
 
-Until a notarized build is published, macOS blocks the first launch: click Done, then open System Settings >
-Privacy & Security and click **Open Anyway**. The read-me in the zip walks through it.
+The app is signed with Developer ID and notarized by Apple, so it opens without any warnings.
 
 ## Build from source
 
