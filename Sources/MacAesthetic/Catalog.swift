@@ -116,6 +116,17 @@ enum Catalog {
             SwatchGroup(.navigation, "Toolbars and Panels", minWidth: 260, StructureSwatches.toolbars),
             SwatchGroup(.navigation, "iOS Only", note: "Styles the Mac can't draw, with their code.", minWidth: 220,
                         StructureSwatches.iOSOnly),
+            // Motion
+            SwatchGroup(.animation, "Timing Curves", note: "The graph is value over time; the ball follows it.", minWidth: 220,
+                        MotionSwatches.curves),
+            SwatchGroup(.animation, "Springs", note: "Duration and bounce, the way Apple's own animations are tuned.", minWidth: 220,
+                        MotionSwatches.springs),
+            SwatchGroup(.animation, "Modifiers", minWidth: 220, MotionSwatches.modifiers),
+            SwatchGroup(.animation, "Techniques", minWidth: 260, MotionSwatches.techniques),
+            SwatchGroup(.transitions, "Transitions", note: "How a view arrives and leaves.", minWidth: 210, MotionSwatches.transitions),
+            SwatchGroup(.transitions, "Content Transitions", minWidth: 260, MotionSwatches.contentTransitions),
+            SwatchGroup(.transitions, "iOS Only", note: "Styles the Mac can't draw, with their code.", minWidth: 220,
+                        MotionSwatches.iOSOnly),
         ]
     }
 

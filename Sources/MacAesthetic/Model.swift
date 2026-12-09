@@ -5,12 +5,12 @@ import UniformTypeIdentifiers
 
 enum LabSection: String, CaseIterable, Identifiable, Hashable {
     // Sidebar order; ⌘1–⌘9, then ⌥⌘1–⌥⌘9, follow it.
-    case colors, contrast, typography, symbols, shapes, glass, materials, buttons, textInput, selection, lists, forms, navigation, devices, compare
+    case colors, contrast, typography, symbols, shapes, glass, materials, buttons, textInput, selection, lists, forms, navigation, animation, transitions, devices, compare
 
     var id: String { rawValue }
 
     /// Sidebar group headings, in order.
-    static let groups = ["Foundations", "Surfaces", "Controls", "Structure", "Reference"]
+    static let groups = ["Foundations", "Surfaces", "Controls", "Structure", "Motion", "Reference"]
 
     var group: String? {
         switch self {
@@ -18,6 +18,7 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .glass, .materials: "Surfaces"
         case .buttons, .textInput, .selection: "Controls"
         case .lists, .forms, .navigation: "Structure"
+        case .animation, .transitions: "Motion"
         case .devices: "Reference"
         case .compare: nil
         }
@@ -36,7 +37,9 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .selection: "Selection & Status"
         case .lists: "Lists & Tables"
         case .forms: "Forms"
-        case .navigation: "Windows & Navigation"
+        case .navigation: "Navigation"
+        case .animation: "Animation"
+        case .transitions: "Transitions"
         case .shapes: "Shapes & Spacing"
         case .devices: "Devices"
         case .compare: "Compare"
@@ -57,6 +60,8 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .lists: "List styles, rows, outlines, tables and grids"
         case .forms: "Grouped and column forms, labelled values and containers"
         case .navigation: "Split views, tabs, window styles, toolbars and presentations"
+        case .animation: "Curves, springs, phase and keyframe animators, Core Animation"
+        case .transitions: "Insertion and removal, custom transitions, content transitions"
         case .shapes: "Corner styles, concentric shapes and spacing"
         case .devices: "Screen sizes, scale and corner radius of Apple devices"
         case .compare: "Pinned swatches side by side"
@@ -77,6 +82,8 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .lists: "list.bullet.rectangle"
         case .forms: "list.bullet.clipboard"
         case .navigation: "macwindow"
+        case .animation: "point.bottomleft.forward.to.point.topright.scurvepath"
+        case .transitions: "square.stack.3d.forward.dottedline"
         case .shapes: "square.on.circle"
         case .devices: "iphone"
         case .compare: "pin"
@@ -230,6 +237,8 @@ final class LabModel {
     var containerSpacing: Double = 24
     var itemGap: Double = 16
     var controlSize: ControlSize = .regular
+    /// Playback speed for the Motion pages' loops.
+    var motionSpeed: Double = 1
     var sampleText = "The quick brown fox jumps over the lazy dog"
 
     private static func stored(_ key: String) -> String? { UserDefaults.standard.string(forKey: key) }

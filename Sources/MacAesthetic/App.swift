@@ -70,7 +70,7 @@ struct LabWindow: View {
                 }
             }
             .onChange(of: model.section) { model.search = "" }
-            .navigationSplitViewColumnWidth(min: 190, ideal: 210)
+            .navigationSplitViewColumnWidth(min: 200, ideal: 225)
         } detail: {
             let searching = !model.search.trimmingCharacters(in: .whitespaces).isEmpty
             ScrollViewReader { proxy in
@@ -113,6 +113,7 @@ struct LabWindow: View {
         case .symbols: SymbolsPage()
         case .buttons, .textInput, .selection: ControlPage(section: section)
         case .lists, .forms, .navigation: CatalogSections(section: section)
+        case .animation, .transitions: MotionPage(section: section)
         case .shapes: ShapesPage()
         case .devices: DevicesPage()
         case .compare: ComparePage()
