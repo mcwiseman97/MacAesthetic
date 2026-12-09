@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 
 enum LabSection: String, CaseIterable, Identifiable, Hashable {
     // Sidebar order; ⌘1–⌘9, then ⌥⌘1–⌥⌘9, follow it.
-    case colors, contrast, typography, symbols, shapes, glass, materials, buttons, textInput, selection, lists, forms, navigation, animation, transitions, devices, compare
+    case colors, contrast, typography, symbols, shapes, layout, glass, materials, effects, buttons, textInput, selection, lists, forms, navigation, animation, transitions, devices, compare
 
     var id: String { rawValue }
 
@@ -14,8 +14,8 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
 
     var group: String? {
         switch self {
-        case .colors, .contrast, .typography, .symbols, .shapes: "Foundations"
-        case .glass, .materials: "Surfaces"
+        case .colors, .contrast, .typography, .symbols, .shapes, .layout: "Foundations"
+        case .glass, .materials, .effects: "Surfaces"
         case .buttons, .textInput, .selection: "Controls"
         case .lists, .forms, .navigation: "Structure"
         case .animation, .transitions: "Motion"
@@ -40,7 +40,9 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .navigation: "Navigation"
         case .animation: "Animation"
         case .transitions: "Transitions"
-        case .shapes: "Shapes & Spacing"
+        case .shapes: "Shapes"
+        case .layout: "Layout"
+        case .effects: "Depth & Effects"
         case .devices: "Devices"
         case .compare: "Compare"
         }
@@ -62,7 +64,9 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .navigation: "Split views, tabs, window styles, toolbars and presentations"
         case .animation: "Curves, springs, phase and keyframe animators, Core Animation"
         case .transitions: "Insertion and removal, custom transitions, content transitions"
-        case .shapes: "Corner styles, concentric shapes and spacing"
+        case .shapes: "Built-in and custom shapes, strokes, corners and boolean operations"
+        case .layout: "Stacks, alignment, sizing, spacing, adaptive and custom layouts"
+        case .effects: "Shadows, blur, masks, blend modes, colour effects, 3D and Metal shaders"
         case .devices: "Screen sizes, scale and corner radius of Apple devices"
         case .compare: "Pinned swatches side by side"
         }
@@ -85,6 +89,8 @@ enum LabSection: String, CaseIterable, Identifiable, Hashable {
         case .animation: "point.bottomleft.forward.to.point.topright.scurvepath"
         case .transitions: "square.stack.3d.forward.dottedline"
         case .shapes: "square.on.circle"
+        case .layout: "rectangle.3.group"
+        case .effects: "camera.filters"
         case .devices: "iphone"
         case .compare: "pin"
         }

@@ -64,6 +64,13 @@ if [[ -d "$here/Icon/AppIcon.icon" ]]; then
 fi
 # Device sizes for the Devices page on Macs without Xcode (tools/make_devices.py refreshes it).
 cp "$here/Data/devices.json" "$app/Contents/Resources/"
+# Metal shaders for the Depth & Effects page, rebuilt when Effects.metal changes.
+lib="$HOME/Library/Developer/$name/Effects.metallib"
+if [[ ! -f "$lib" || "$here/Shaders/Effects.metal" -nt "$lib" ]]; then
+  xcrun metal -target air64-apple-macos26.0 -c "$here/Shaders/Effects.metal" -o "${lib%.metallib}.air"
+  xcrun metallib "${lib%.metallib}.air" -o "$lib"
+fi
+cp "$lib" "$app/Contents/Resources/"
 xattr -cr "$app"
 if [[ "$identity" == "Developer ID Application:"* ]]; then
   # Notarization requires the hardened runtime and a secure timestamp.

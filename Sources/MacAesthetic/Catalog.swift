@@ -56,7 +56,16 @@ enum Catalog {
             SwatchGroup(.symbols, "Effects", note: "Each one loops. Reduce Motion in System Settings tones them down.",
                         minWidth: 200, SymbolSwatches.effects),
             SwatchGroup(.symbols, "Symbols in Text", minWidth: 260, SymbolSwatches.inText),
-            SwatchGroup(.shapes, "Shapes", ShapeSwatches.all),
+            SwatchGroup(.shapes, "Corners", ShapeSwatches.all.filter { $0.id != "shape.spacing" }),
+            SwatchGroup(.shapes, "Built-in Shapes", ShapeSwatches.builtIn),
+            SwatchGroup(.shapes, "Strokes and Fills", minWidth: 250, ShapeSwatches.strokes),
+            SwatchGroup(.shapes, "Custom Paths", minWidth: 250, ShapeSwatches.custom),
+            SwatchGroup(.shapes, "Boolean Operations", note: "Combine shapes the way a vector editor does.", minWidth: 200,
+                        ShapeSwatches.booleans),
+            SwatchGroup(.layout, "Stacks and Alignment", minWidth: 250, LayoutSwatches.stacks),
+            SwatchGroup(.layout, "Sizing", minWidth: 270, LayoutSwatches.sizing),
+            SwatchGroup(.layout, "Spacing", minWidth: 270, LayoutSwatches.spacing),
+            SwatchGroup(.layout, "Adaptive and Custom Layouts", minWidth: 270, LayoutSwatches.adaptive),
 
             // Surfaces
             SwatchGroup(.glass, "Variants", badge: "macOS 26+", GlassSwatches.variants),
@@ -71,6 +80,15 @@ enum Catalog {
             SwatchGroup(.materials, "AppKit Visual Effect Materials", note: "Named by purpose. Shown blending within the window.",
                         badge: "AppKit", Array(MaterialSwatches.all.dropFirst(MaterialSwatches.swiftUI.count))),
 
+            // Depth & Effects
+            SwatchGroup(.effects, "Shadows", minWidth: 230, EffectSwatches.shadows),
+            SwatchGroup(.effects, "Blur and Masks", minWidth: 230, EffectSwatches.blurAndMasks),
+            SwatchGroup(.effects, "Blend Modes", note: "Red, green and blue circles blended over a photo.", minWidth: 200,
+                        EffectSwatches.blendModes),
+            SwatchGroup(.effects, "Colour Effects", minWidth: 210, EffectSwatches.colourEffects),
+            SwatchGroup(.effects, "3D and Depth", minWidth: 230, EffectSwatches.depth),
+            SwatchGroup(.effects, "Metal Shaders", note: "Your own GPU code on any view. The code includes the .metal function.",
+                        minWidth: 220, EffectSwatches.shaders),
             // Controls
             SwatchGroup(.buttons, "Styles", note: "Glass styles are shown on the background you pick in the toolbar.",
                         minWidth: 250, ControlSwatches.buttons.map { s in
